@@ -1,0 +1,26 @@
+{
+  "title": "Goldbach-Twin-Chen-Romanov-Linnik-Siegel Campaign: 49 Permanently Frozen Pure Exact-Q Certified Theorem Packages",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "AI-assisted analytic number theory research archive comprising 49 permanently frozen theorem packages organized into four pillars, backed by 41 standalone zero-dependency pure exact-Q Python 3 certifiers plus 1 master read-only integrity harness (42/42 scripts passing live AST purity: 0 float literals, 0 float references, 0 assert statements, 0 true-division '/' operators, stdlib-only imports, immune to python -B -W error -O) and full adversarial audit logs. Pillar I (#1-#3, #6-#8, #10-#19): spectral Kloosterman/BFI level 233/384 and Pure-Pascadi 5/8 Goldbach, Twin Prime, Chen, Uniform Polignac, linear-form, rough-P2 (breaking 2/7 and 3/10), and NAF-3 parity-barrier master bounds (C_G < 3.299715, U_Pasc < 3.196082, C_G > 2.116308, C_R > 2.092422). Pillar II (#4-#5, #9, #20-#27, #29-#30, #32-#34): complete 2 <= b <= 10 Grand Slam for One-Sided & Signed Romanov, Signed Linnik-Goldbach/Polignac, and Direct-Circle-Method Classical All-Positive Linnik-Goldbach/Polignac (including unconditional b=2, K=7 beating Pintz-Ruzsa 2020's K=8 in exact Q). Pillar III (#28, #31): all ten classical Euler principal quadratic-form (x^2 + d y^2) prime Romanov, Goldbach-Chen, Twin-Chen, and Lemoine-Levy theorems. Pillar IV (#35-#49): direct quantitative parity-barrier program (Route B, Route A+B fusion, fixed-nu bilinear P3 compression, non-sign-separated cones, double-negative B_chi^{--} Pure-BV parity breaking, and unconditional zero-Deuring-Heilbronn spectral Siegel-zero Twin/Goldbach/Polignac theorems reaching literal x >= q^{3/2} with 10^73x-10^25994x threshold compression and macroscopic short intervals gamma > 167/192).",
+  "creators": [
+    {
+      "name": "Tinuviel"
+    }
+  ],
+  "keywords": [
+    "analytic number theory",
+    "Goldbach conjecture",
+    "twin prime conjecture",
+    "Chen theorem",
+    "Romanov theorem",
+    "Linnik-Goldbach problem",
+    "Siegel zeros",
+    "parity barrier",
+    "sieve theory",
+    "Kloosterman sums",
+    "exact rational certification"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}

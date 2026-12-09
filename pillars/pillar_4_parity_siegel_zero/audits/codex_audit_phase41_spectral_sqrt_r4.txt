@@ -1,0 +1,13 @@
+**Package #47 passes the focused Round 4 freeze gate.** The edits resolve the Round 3 major finding and all three minor findings. I found no new defect in the edited passages.
+
+1. **Fixed-parameter eigenvalue, line 172.** The manuscript prints \((d_2/d_1)^{it}\), matching Young’s (4.2) for \(n>0\) at \(s=\tfrac12+it\). The pair \((\xi,\xi)\) has level \(5\cdot5=25\) and principal nebentypus. At \(n=2\) and \(t=\pi/(2\log 2)\), one has \(2^{it}=i\) and \(2^{-it}=-i\). The two divisor pairs therefore give \(i\,2^{-it}-i\,2^{it}=1+1=\mathbf{+2}\) at the specified \(t\). [Young, Proposition 4.1, equation (4.2)](https://arxiv.org/html/1710.03624#S4.E2)
+
+2. **Citations, lines 16, 172 and 175.** Line 16 gives the corrected *GAFA* reference and Young overview. Line 172 cites Young’s Proposition 4.1, equation (4.2), for the eigenvalue, §6 for the decomposition, and §9 for the Atkin–Lehner action. Line 175 cites Blomer–Milićević’s 2015 *GAFA* paper, Lemma 9, and Humphries’s 2018 Lemmas 3.13 and 3.15 for the cuspidal oldform argument. It assigns the Eisenstein Gram matrix and orthonormalization to Young §§8.4–8.5. [Blomer–Milićević](https://link.springer.com/article/10.1007/s00039-015-0318-7) · [Humphries](https://msp.org/ant/2018/12-7/ant-v12-n7-p02-s.pdf#page=11) · [Young](https://arxiv.org/html/1710.03624)
+
+3. **Holomorphic Kuznetsov weight, line 174.** Drappeau’s (4.7) gives \(\sqrt n\,\rho_{g,\mathfrak a}(n)=(4\pi)^{-k/2}n^{-(k-1)/2}a_{g,\mathfrak a}(n)\). Applying this to both coefficients in (4.15) gives exactly \(\Gamma(k)/(4\pi)^k=(k-1)!/(4\pi)^k\) with the transform (4.9). Line 174 prints that weight with the stated coefficient convention and explicitly records the universal \(4\pi\) in the transform normalization. [Drappeau, equations (4.7), (4.9) and (4.15)](https://drappeau.perso.math.cnrs.fr/documents/divtm-siegel.pdf#page=12)
+
+4. **Selberg remainder, line 18.** Line 246 gives the remainder exponent \(7/10+(\eta+z')/2+\varepsilon\). Before \(\varepsilon\), this equals \(1\) at \(\eta+z'=3/5\) and \(49/50\) at \(\eta+z'=14/25\). Each strict inequality leaves room to choose \(\varepsilon>0\), giving the stated little-\(o\) bound. Line 18 applies both bounds to the remainder and retains the two-orientation main-term bound \(\le 92z'\Theta\,\mathfrak S(a)x\).
+
+The certifier results carry forward from Round 3. This round reviewed the manuscript edits.
+
+VERDICT: 0 CRITICAL, 0 MAJOR, 0 MINOR

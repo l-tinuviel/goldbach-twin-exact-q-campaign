@@ -1,0 +1,53 @@
+**Round 7 accepts Phase 36, Package #42.** All three Round 6 findings are resolved. The corrected lower-sieve inequality survives both counterexamples from Round 6, and Proposition 2.3(2) uses the corrected components in all three distribution hypotheses. Both optimized runs exited successfully. All 53 published scale-2 rows reproduced. The audit was read-only. No files were modified.
+
+### Round 6 reconciliation
+
+| Round 6 finding | Disposition | Round 7 verification |
+|---|---|---|
+| **CRITICAL 1.** Proposition 2.2 used the upper-sieve rounding direction for the lower sieve, invalidating the pointwise minorant. | **Resolved** | M163 now contracts even lower tuples and enlarges odd lower tuples. Both changes decrease the signed divisor sum. The upper construction retains the reverse inclusions. M160 and M164 use the lower small-prime weight on the positive even part and the upper weight on the subtracted odd part. M184 explicitly identifies both corrected families, and M187–189 use them in the hybrid, pure, and constant-level hypotheses. [Proposition 2.2](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/bchi_minus_beyond_half_and_sifted_goldbach_proof.md:163>) · [Proposition 2.3(2)](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/bchi_minus_beyond_half_and_sifted_goldbach_proof.md:184>) · [Iwaniec, equations (17)–(18)](https://bibliotekanauki.pl/articles/1393119.pdf#page=5) · [Lichtman, equations (5.9)–(5.10)](https://arxiv.org/html/2109.02851v2#S5) |
+| **MINOR 1.** C2775 reported limiting exponents as verified component cutoffs. | **Resolved** | Both runs printed “Doubly-WF limiting prime cutoffs” and displayed the finite condition `P_+*D_0<=D^(1/2)` on the same line. The three limiting values were exactly \(2/7,\ 233/768,\ 5/16\). This agrees with M168 and M173. [C2775](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_bchi_minus_beyond_half_and_sifted_goldbach_exact_Q.py:2775>) |
+| **MINOR 2.** The hybrid secondary sieve invoked Proposition 2.2 at an excluded endpoint. | **Resolved** | M151 now gives the half-open interval \([1/2,2/3)\), explicitly including \(1/2\) for the secondary upper sieve. Substitution gives precisely \(D_2=x^{1/2-\eta/2}\) in M187. Across the published hybrid rows, the minimum of \(1/2-y-z\) is \(0.024\), leaving strict room for the \(\eta,\varepsilon\) losses in M152. [M151–152](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/bchi_minus_beyond_half_and_sifted_goldbach_proof.md:151>) · [M187](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/bchi_minus_beyond_half_and_sifted_goldbach_proof.md:187>) |
+
+For the critical finding, write \(E=T^-_{\rm even}\) and \(O=T^-_{\rm odd}\). The corrected inclusions give \(E-O\le B\). Since \(E,O\ge0\) and \(L_1\le A\le U_1\), the full product comparison follows directly:
+\[
+L_1E-U_1O\ \le\ A(E-O)\ \le\ AB.
+\]
+On the Round 6 three-prime witness, the contracted even box excludes the boundary pairs and the enlarged odd box includes the triple. The signed sum becomes \(1-3+0-1=-3\le0\). On the five-prime witness it becomes \(1-5+10-10+0-1=-5\le0\). Both checks hold on squarefree integers before the separate nonsquarefree remainder estimate in M166–167. [Round 6 witnesses](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/codex_audit_phase36_bchi_minus_r6.txt>) · [M164–167](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/bchi_minus_beyond_half_and_sifted_goldbach_proof.md:164>)
+
+### Live file and AST verification
+
+| File | Physical lines | Line endings | SHA-256 of raw bytes |
+|---|---:|---|---|
+| Manuscript | 299 | 299 LF | `96E29BAC06AA738D1F455FC9E988AF87A9E07208CA45769562F44BFB593313C4` |
+| Exact-Q certifier | 3,088 | 3,088 CRLF | `8DCD57FB006C1E4A959B3AE37D8FE16FD9DCE28BB321EC156AD4ACF44731E80D` |
+| Round 6 report | 92 | 91 LF, final line unterminated | `A775F109C0FBA35BA193C023225424ED202233EBE4D6DAB67F4EF2AF457E1829` |
+
+The manuscript’s certifier line count and SHA-256 both match the live file.
+
+| Certifier AST check | Observed |
+|---|---:|
+| Float literals | 0 |
+| `float` names | 0 |
+| `assert` statements | 0 |
+| `ast.Div` nodes | 0 |
+| Imported modules | `['fractions', 'sys', 'time']`, all standard library |
+| Unused top-level definitions by static reachability from `main` | 0 of 46 |
+| Unused class methods, including constructor dispatch | 0 of 29 |
+
+### Optimized execution and numerical reconciliation
+
+The specified **Python 3.12.0** interpreter executed the live certifier with `-B -W error -O` at both scales.
+
+| Run | Exit | Reported elapsed | First positive sampled 4A level, Twin / Goldbach | Largest positive sampled \(\kappa\) | Peak sampled matched \(\Theta_q\) lower bound |
+|---|---:|---:|---|---:|---|
+| `--scale 2` | 0 | 45,765 ms | `0.511 / 0.513` | `0.014` | `0.000011` at `0.008` |
+| `--scale 1` | 0 | 8,875 ms | `0.512 / 0.514` | `0.012` | `0.000008` at `0.008` |
+
+**All 53 published scale-2 rows matched** across 1A (8), 1B (5), 3A-i (9), 3A-ii (4), 3B (5), 4A (15), and 4B (7). The comparison included all eight `class_Can` thresholds, both endpoints of the Table 3B brackets, and the negative Goldbach spectral margin `−0.007888`. The headline Table 4A margins reproduced as `+0.000262` for Twin and `+0.004751` for Goldbach, with respective \(\Theta_x\) lower bounds `0.000012` and `0.000230`. The manuscript designates scale 2 as the source of those values. The arithmetic conclusions of Theorems 3–4 retain their stated whole-sequence distribution hypotheses.
+
+Both scales returned \(C_{\rm an}\in[1.962740,1.962820]\), \(C_{\rm an}^{(3)}\in[0.841174,0.841209]\), `995/995` fixed-\(\nu\) checks, and zero mismatches on `1,533` distinct \((D,N)\) pairs. A separate enumeration checked every even \(2\le N\le2|D|\) for all 122 discriminants. The direct residue averages and both classification predicates agreed on **12,064 pairs, with zero mismatches**.
+
+**Remaining findings.** CRITICAL — None. MAJOR — None. MINOR — None.
+
+Findings: 0 CRITICAL, 0 MAJOR, 0 MINOR  
+VERDICT: ACCEPT

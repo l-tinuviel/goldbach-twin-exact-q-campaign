@@ -1,0 +1,16 @@
+**Round 3 verdict: ACCEPT.** **CRITICAL 0 · MAJOR 0 · MINOR 0.** All four Round 2 findings are closed. As in Round 2, this verification treats the Mode R theorem as an accepted input.
+
+1. **Step 5 coefficient guard.** Every regime checks `32 * margin > stated_coeff + Fraction(12, 10**6)` before printing `PASS`. Under `-O`, the guard rejected equality and a value \(10^{-18}\) below the threshold, and accepted a value \(10^{-18}\) above it, for each of the four coefficients. The tightest case is Mode R with \(\delta_M=11/25\). [Certificate, Step 5](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_signed_linnik_k5_exact_Q.py:1183)
+
+   | Regime | \(\delta_M\) | Theorem 1 coefficient | \(32M\) minus coefficient, rounded down |
+   |---|---:|---:|---:|
+   | Mode R | \(11/25\) | 1.9718 | 0.000012442230114 |
+   | Mode R | \(0\) | 1.9092 | 0.000092902327944 |
+   | Johnston–Trudgian | \(11/25\) | 1.1347 | 0.000015844663159 |
+   | Johnston–Trudgian | \(0\) | 1.0721 | 0.000096304760990 |
+
+2. **Exceptional set.** The opening summary explicitly restricts \(x_L(\alpha)\in[-h_{\mathrm{lo}},h_{\mathrm{hi}}]\) to the complement of \(\mathcal E\) and gives its measure as \(O(N^{-601/1000}(\log N)^3)\), in agreement with Proposition 4.3. [Opening summary](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k5_proof.md:9) · [Proposition 4.3](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k5_proof.md:184)
+3. **Attribution.** The module docstring cites Johnston–Trudgian, arXiv:2605.17825v2, Proposition 2. That proposition explicitly gives \(C_1=6.7814\) uniformly for \(h<N\). [Docstring](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_signed_linnik_k5_exact_Q.py:16) · [Johnston–Trudgian, §2.2](https://arxiv.org/html/2605.17825v2#S2.SS2)
+4. **Step 4 label.** The run printed `1 + sum_{q in Q_fin} A_sym^(2)(q) (3<=q<=300 odd sqfree) >= 1.17590454`. I independently counted 121 qualifying moduli. The leading \(1\) accounts for \(q=1\) exactly once. [Certificate, Step 4](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_signed_linnik_k5_exact_Q.py:1153)
+
+**Certificate integrity and execution.** The bytewise SHA-256 matched `E49DF20BCCF23D36F3EAC88383764BDD120E87356B0CFB7DAE9E0501D1FA2B05`. A fresh AST parse found **0 float literals, 0 `float()` calls, 0 `assert` statements, and 0 true-division operators**. The unmodified certificate ran under CPython 3.12.16 with `python -B -W error -O`, passed all five steps, and exited **0** in **74.373 s**.

@@ -1,0 +1,18 @@
+All four Round 2 findings are resolved. The default `scale=2` run reproduced every reported certificate value at the proof’s displayed precision, including every entry in its summary table.
+
+| Round 2 finding | Round 3 verification |
+|---|---|
+| 1. Chen normalization | The live output prints `c_Pure >= 1.187026`, `c_FG >= 1.272818`, and `c_Pi >= 1.048431`, with `c_CN >= 2.096862` in the alternate Goldbach normalization. All four bounds are free of a trailing `Pi` multiplier. |
+| 2. Twin threshold | The opening docstring, live output, and proof all give `0.273771` at \(\alpha=0.2733\). |
+| 3. Four-factor contribution | Theorem 3A states that the **predicted** four-factor Hardy–Littlewood contribution is at most \(10.6\times10^{-6}\) on the \(\Pi_2(x)\) scale. The live run gives `H4<=0.0000106` at \(z=0.2455\). |
+| 4. Scope | The introduction explicitly limits its parity-breaking statement to “the sieve-based framework developed in this package.” |
+
+The certifier’s SHA-256 was `1C852227CE7E26BD1A3ADF4096D1FB4EFF4EFBC20B5610F6C3EE4C963BCB13CB`. It matches both proof pins verbatim, at lines 5 and 288.
+
+The independent AST audit found **0 float literals, 0 `float` names, 0 assertions, and 0 true-division operators**. The only imports were `sys`, `time`, and `fractions.Fraction`. All eight clock calls used `time.monotonic_ns()`.
+
+The specified Python 3.12.0 interpreter ran with `-B -W error -O`, exited **0** in **58.20 s**, and passed every strict guard, including the restored tail regression. I also independently verified the rounding of all six Hardy–Littlewood approximations in Remark 1.2.
+
+Before-and-after SHA-256 hashes, sizes, and modification times matched for all **338 top-level scratch files**, including the three audit inputs and the cited frozen sources. The audit modified zero frozen or read-only files.
+
+ROUND 3 verdict — ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR findings.

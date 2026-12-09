@@ -1,0 +1,7 @@
+**Round 4 verdict: ACCEPT.** All three Round 3 findings are closed. Remaining issues: **0 CRITICAL, 0 MAJOR, 0 MINOR**.
+
+1. **Corollary 3** now attributes the global Pintz bound \(0.10695\) to Johnston–Trudgian’s revised paper. Version 2 is dated 22 July 2026, and §4.1 gives that bound explicitly. [Manuscript, line 57](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_233_384_bridge_proof.md:57) · [Johnston–Trudgian v2, §4.1](https://arxiv.org/html/2605.17825v2#S4.SS1)
+2. **Lemma 2.1** places both \(P_{i+1}^{1+\tau}\le P_i\) and \(x^\eta\le z\le P_k\) within the \(k\ge1\) case. For \(k=0\), it specifies the empty prefix, an empty product of \(1\), and \(z=x^\eta\). [Manuscript, line 99](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_233_384_bridge_proof.md:99)
+3. **Section 4.3** now prints \(0.176506492959\ldots\). Exact subtraction of the two stated fractions gives \(0.176506492959433595258\ldots\), confirming the ninth decimal digit is \(2\) and \(\Delta C_1>0.176506\). [Manuscript, line 311](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_233_384_bridge_proof.md:311)
+
+The independently computed SHA-256 of `certify_goldbach_233_384_exact_Q.py` is `C3BC4F68F97281017E351D5C5D16C2F7159F877071DBEBC402F2D28B9D446988`. It matches the script that passed Round 3.

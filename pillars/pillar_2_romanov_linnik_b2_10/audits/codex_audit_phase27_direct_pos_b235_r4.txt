@@ -1,0 +1,8 @@
+Both Round 3 MINOR findings are resolved.
+
+1. **Module docstring.** Lines 25–28 match the implementation. It adds residues modulo \(q\), applies Parseval’s identity to the squared convolution counts, and subtracts the proper-divisor contributions to isolate the primitive moment.
+2. **SHA-256.** Both proof references, on lines 15 and 189, match the independently computed certifier digest `40403CD9F99D9C94EFBFD9FFCBD690BF46F74445B9927A35C647C2C657D385AB`.
+3. **AST purity.** Independent inspection found 0 float literals, 0 `float` names, 0 assertions, and 0 true divisions. All imports are standard-library imports. All six timing calls use `time.monotonic_ns()`.
+4. **Execution.** The supplied Python 3.12.0 interpreter ran the certifier with `-B -W error -O` and exited **0** without warnings. All **36 locked regimes passed** in 50.485 seconds, with 9 passes for \(b=2\), 14 for \(b=3\), and 13 for \(b=5\).
+
+**ROUND 4 verdict — ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR findings.**

@@ -1,0 +1,12 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR.** All three Round 3 findings are closed. Both SHA-256 hashes match the certifier files on disk.
+
+| Round 3 finding | Round 4 verification |
+|---|---|
+| Unit cofactor, lines 11, 180, 182, 189 | \(P^-(1)=+\infty\) makes \(m=1\) admissible in each of the three four-prime signatures. The separate condition \(1\leq\Omega(n)\leq2\) still excludes \(1\) from \(P_2\). |
+| Scale transfer, lines 113, 126, 131 | At the smallest allowed \(X'\), \(2X'=(X-1)(\log X)^{-K_0}>X(\log X)^{-(K_0+1)}\) for all sufficiently large \(X\). At the upper endpoint, \(2X'\leq 2x=X-1\). The entire range therefore lies in the stated interval. Taking \(K=K_0+1\) is valid in both regimes because each has a fixed positive exponent margin. [Upper companion, line 187](</C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/twin_prime_unconditional_proof.md:187>) · [Chen companion, line 224](</C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/twin_chen_pascadi_proof.md:224>) |
+| Theorem 1 inputs, lines 28, 134, 137, 140 | Line 28 now names Maynard’s Lemma 5.4 for Type I, Proposition 5.2 for Type \(I_2\), and the two-dimensional Selberg upper sieve for the freezing strip. The Fouvry–Grupp invocation on line 227 belongs to the separately identified branch of Theorem 2. [Maynard, §5](https://arxiv.org/html/2006.07088v1#S5) · [Manuscript, line 227](</C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/sophie_germain_and_fixed_polignac_pascadi_proof.md:227>) |
+
+| Certifier | SHA-256 recomputed from disk |
+|---|---|
+| `certify_twin_upper_exact_Q.py` | `04A1D0EBF093F6FE0D22D987877A8005F9F23AF38A06B803667CFC992DAF78E3` |
+| `certify_twin_chen_pascadi_exact_Q.py` | `BFD0F49A4415606A248A672970CF7BB575323E73CA4CD15D4010FB16E7735D12` |

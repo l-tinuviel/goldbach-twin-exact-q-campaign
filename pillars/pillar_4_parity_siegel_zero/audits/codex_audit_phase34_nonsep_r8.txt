@@ -1,0 +1,14 @@
+The Round 7 MINOR finding is resolved. I found no remaining critical, major, or minor issue in either file, taking the manuscript’s explicitly frozen upstream results as premises.
+
+- **Wall convention.** Certifier lines 2035 and 2044 now give `[1/4, min(tc, phi_crit(t1)))` for \(\Phi=1\) and `[max(1/4, phi_crit(t1)), tc)` for \(\Phi=0\). Exact probes at \(t_1=0.14\) confirmed that the executable assigns equality to \(\Phi=0\) at \(t_2=0.273840\) for Twin and \(t_2=0.254125\) for Goldbach, as Lemma 2.2 requires.
+- **File identity and AST purity.** The live SHA-256 is `5C6E6AC3DAC5AC9659034727138FA8EAE62E0EA367E04953CC85D3331707E524`. It matches both manuscript citations at lines 3 and 232. The AST contains zero float literals, zero `float` names, zero `assert` statements, and zero `ast.Div` nodes. The imports are exactly `fractions`, `sys`, and `time`. Both clock reads use `time.monotonic_ns()`.
+- **Mathematical checks.** An independent enumeration recovered all 320 Twin and 358 Goldbach four-corner rows. The counterexample’s maximum was exactly \(0\) on the equal-flag corners and \(2/9\) on all four corners. All nine Theorem 1 rows and all 17 Theorem 3 rows matched the scale-2 output at the published precision.
+
+The specified Python 3.12.0 executable ran cleanly with `-B -W error -O`. At each scale, repeated stdout was byte-identical after replacing only the elapsed-millisecond digits. Separate instrumented replays reproduced the unrounded rational results, including all 15 final Farkas duals per run.
+
+| Scale | Exit code on every run | Stderr per run | Positive Theorem 1 margins | Improved Theorem 3 rows |
+|---|---:|---:|---:|---:|
+| `2` | 0 | 0 bytes | 9/9 | 17/17 |
+| `1` | 0 | 0 bytes | 8/9 | 17/17 |
+
+VERDICT: ACCEPT -- 0 CRITICAL / 0 MAJOR / 0 MINOR

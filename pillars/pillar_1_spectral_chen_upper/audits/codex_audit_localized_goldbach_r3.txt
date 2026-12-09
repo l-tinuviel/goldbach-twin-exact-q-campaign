@@ -1,0 +1,16 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR.** The sole Round 2 finding is resolved in both modes. This verdict treats the previously frozen packages as inputs, consistent with Round 2.
+
+Both applications of Lemma 2.2 now choose \(A=3\) and retain the dependence on \(\ell,\eta,\delta_*,\rho\). Write \(w=\theta_2-\theta_1\) in Mode G and \(w=(x-h)/x\) in Mode R. In both cases \(w\ge\eta\). With \((X,m)=(N,N)\) or \((x,h)\), respectively, the ratio of the error scale to the claimed normalization satisfies
+\[
+\frac{X/(\log X)^3}{w\,\Pi_{m,\ell}(X)}
+=\frac{1}{2w\,C(m;\ell)\log X}
+\le \frac{\varphi(\ell)}{2\eta C_2\log X}.
+\]
+This tends to zero uniformly over every stated interval and shift at fixed \(\delta_*,\rho\). The uniform liminf can therefore be taken before \(\rho\downarrow0\). [Lemma 2.2, line 92](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/localized_goldbach_and_neg_polignac_chen_proof.md:92) · [Mode G, line 131](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/localized_goldbach_and_neg_polignac_chen_proof.md:131) · [Mode R, line 150](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/localized_goldbach_and_neg_polignac_chen_proof.md:150)
+
+I recomputed SHA-256 from both certifier files on disk. Both digests match the manuscript exactly.
+
+| Certifier | Computed SHA-256 | Manuscript check |
+|---|---|---|
+| `certify_goldbach_chen_v2_exact_Q.py` | `8101556F90EE7389FC6E45C4AB38DDA994D152964E0DF9AFE1111608E8448C87` | Match, lines 7 and 137 |
+| `certify_uniform_polignac_chen_exact_Q.py` | `D31E4F25FA9D12DAD7C4183FE254D816659ECF8AE60075F99101D62EC56AA20C` | Match, lines 8 and 152 |

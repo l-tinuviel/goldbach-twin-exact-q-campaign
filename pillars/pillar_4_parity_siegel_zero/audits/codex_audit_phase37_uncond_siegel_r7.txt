@@ -1,0 +1,8 @@
+All three Round 6 findings are resolved. The certifier has **1,737 physical lines** and SHA-256 `F5C7AE4BB2607BDCA387059BEA064BC5460EF615E75CE75F719F01E54891DE25`. Both scales exited 0 under `-B -W error -O`. All 95 numerical result cells in Tables 3A–3C and 4B match the scale-2 output.
+
+1. **Secondary effective level.** Write \(\lambda=\tfrac12-\delta_{\rm lvl}/2\). For \(P_+\le x^y\), the revised inequality gives \(H'\ge x^{((1-\varepsilon)\lambda-y)/(1+\varepsilon^9)}>x^z\), including at the upper endpoint. Theorem 3 fixes \(\varepsilon\) after the secondary slack and before sending \(x\to\infty\). The largest tabulated hybrid \(y+z\) is \(0.474\), leaving \(\lambda-y-z\ge0.0255\) throughout the stated level-shift range.
+2. **Verification stamp.** Line 33 correctly assigns \(z<\min(u,\vartheta/2)\) to the 18 stored operating entries. The strict disjunction is checked at nine interior entries, nine shifted peak-labelled entries, and three shifted exact peaks. Its checking function takes no \(z\) argument.
+3. **Positive \(P_3\) domain.** On every Table 3C row, \(p_2<x^y\) gives nonpositive weight. When \(p_2\ge x^y\), the bound \(p_1p_2p_3\le3x\) gives \(p_1<3x^{1-2y}<x^y\) for large \(x\), so the weight is exactly \(1/2\). The boundary \(p_1p_2^2=x\) belongs to \(D\), and the strict outer strip covers the remaining positive tuples. Line 485 carries the factor \(1/2\) into \(U_3^{\rm bilin}\), matching the certifier.
+
+Findings: 0 CRITICAL, 0 MAJOR, 0 MINOR
+VERDICT: ACCEPT

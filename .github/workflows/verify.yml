@@ -1,0 +1,22 @@
+name: Verify 49 Frozen Exact-Q Packages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (preserving exact frozen bytes)
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify all 49 frozen packages (SHA-256, 42/42 AST 0/0/0/0, audits) and run flagship smoke certifiers
+        run: python3 -B -W error -O verify_all_frozen_packages_exact_Q.py --run-smoke

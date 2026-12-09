@@ -1,0 +1,17 @@
+**ACCEPT — Round 14. 0 CRITICAL, 0 MAJOR, 0 MINOR.**
+
+Round 13’s sole finding is resolved. Line 289 correctly identifies \((G_{\mathrm{sw,hi}}\omega_{\mathrm{hi}}-1)\int_{w_0}^{w_1}dw/w^2\) as an upper bound for the correction after the unit-density subtraction in (3.5). The certifier applies the switched multiplier, subtracts one unit at fixed-point scale, and rounds the resulting upper bound outward. Line 313 correctly gives the Buchstab mass density \(\omega((1-t)/t)/t^2\). [Revised correction](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_chen_233_384_proof.md:289) · [Certificate arithmetic](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_goldbach_chen_233_384_exact_Q.py:1123) · [Mass density](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_chen_233_384_proof.md:313)
+
+I treated the two accepted upstream results as inputs and checked their application to the Chen grids. I found no remaining issue in the eleven-term weight inequality, the sieve-level and freezing conditions, the Bombieri–Vinogradov fallback, the switched integrals, or the signed combination of the interval bounds. All three runs checked the 138 covering tuples and reproduced the fifteen-term witness with weight \(+1\). The manuscript correctly limits that witness to pointwise domination. [Proposition 1](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_chen_233_384_proof.md:101) · [Li, Lemma 3.1](https://arxiv.org/html/2405.05727v4#S3) · [Wu, Lemma 2.2](https://www.impan.pl/shop/publication/transaction/download/product/81935#page=4)
+
+**Independent reproduction.** The 71,421-byte certifier had SHA-256 `B82DA8EE402AB5935180BE9FF3EEF2E6950D39380EEA3E55650A45C22ED2F0B5` before and after execution. An independent AST walk found **0 float literals, 0 names `float`, 0 `Assert` nodes, and 0 `Div` nodes**. CPython 3.12.16 ran the unmodified file with `-B -W error -O`. All three processes exited 0. [Audited certifier](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_goldbach_chen_233_384_exact_Q.py)
+
+All twelve coefficients reproduced exactly. Each coefficient below is an integer numerator over \(10^{15}\).
+
+| Grid | Runtime | Theorem 1 | \(c_{11/40}\) | \(c_{69/250}\) | \(c_{277/1000}\) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2.60 s | 2,053,327,079,248,942 | 1,388,981,664,750 | −32,458,796,412,369 | −66,384,392,950,928 |
+| 2 | 16.89 s | 2,084,550,438,010,677 | 45,319,764,931,817 | 11,665,227,080,337 | −22,001,213,122,583 |
+| 3 | 53.40 s | 2,094,390,273,880,134 | 59,143,661,886,088 | 25,569,560,199,316 | −8,027,084,209,797 |
+
+Grid 3 gives \(2.094390273880134>2.09439\) for Theorem 1 and \(0.025569560199316>0.0255\) at the requested roughness threshold \(69/250\). Both strict margins survive the manuscript’s stated order of limits. [Final inequalities](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/goldbach_chen_233_384_proof.md:331)

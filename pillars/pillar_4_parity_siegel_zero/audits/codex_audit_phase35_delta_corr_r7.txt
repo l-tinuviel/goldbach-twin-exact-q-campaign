@@ -1,0 +1,13 @@
+The sole Round 6 MINOR finding is resolved. Line 225 now carries the common \(L^5\) factor from line 224 through all three contributions, where \(L=\log x\). Using \(q/\varphi(q)\ll_{C_0}L\) gives the following bounds. [Type-II expansion, line 225](</C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/delta_corr_and_unconditional_siegel_goldbach_proof.md:225>)
+
+1. **(i)** \(D_1\sqrt q\le \sqrt{C_0x}\,L^{-C}\) gives \(\ll_{C_0}xL^{6-C}\). For \(C\ge A+9\), the exponent is at most \(-A-3\), including equality at the threshold.
+2. **(ii)** \(M,N\le xL^{-B'}\) gives \(\ll_{C_0}xL^{6-B'/2}=xL^{-A-6}\), since \(B'/2=A+12\).
+3. **(iii)** The conductor restriction gives \(D_1\sqrt q\gg R_0^{1/4}=L^{B/4}\), hence \(\ll_{C_0}xL^{6-B/4}=xL^{-A-6}\), since \(B/4=A+12\).
+
+Each block therefore contributes \(O_{A,C_0}(xL^{-A-3})\). Summing over \(O(L^3)\) blocks gives the claimed \(O_{A,C_0}(xL^{-A})\). The revision introduces no new finding.
+
+The certifier’s SHA-256 matches Rounds 4–6 exactly: `CBE82982A4AF2BEB6479CACB94EF8155E0754991EA82D53308A4354DF7D0F9DE`. I skipped the scale-2 rerun as requested.
+
+**Findings:** 0 CRITICAL, 0 MAJOR, 0 MINOR
+
+VERDICT: ACCEPT

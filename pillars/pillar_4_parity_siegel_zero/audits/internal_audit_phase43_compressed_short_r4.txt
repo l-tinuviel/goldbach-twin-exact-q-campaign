@@ -1,0 +1,183 @@
+================================================================================
+INDEPENDENT ROUND 4 REFEREE AUDIT — PHASE 43 (PACKAGE #49)
+================================================================================
+Files Audited in Full:
+1. compressed_short_interval_siegel_twin_goldbach_proof.md (292 lines)
+2. certify_compressed_short_interval_siegel_exact_Q.py (1,303 lines)
+3. codex_audit_phase43_compressed_short_r3.txt (32 lines)
+(Cross-checked against inherited Packages #45–#48 proof sections for auxiliary
+factors, CRT-Kloosterman collapse, Spectral Option B, and inert-prime bounds.)
+
+================================================================================
+1. EXECUTABLE & AST HYGIENE VERIFICATION
+================================================================================
+- Certifier --scale 1: PASS (exit code 0, 141 ms). All modules M1–M6 and all
+  nine presets P1–P9 passed; every tabulated Twin LB (> 0.400), Goldbach LB
+  (> 0.250), Theta, K, z, compression gain, beta-sieve enclosure (f_4(12) >=
+  0.603357, F_2(12) <= 1.018874), Euler UB (<= 1.492350 < 9/4), and Theorem 1B
+  limit factor (0.57946745 >= 0.579467) match the manuscript exactly.
+- Certifier --scale 2: PASS (exit code 0, 532 ms). Verified counts match the
+  manuscript: 899 divisor-extraction triples, 122 fundamental discriminants
+  (|D| <= 200), 20,088 alpha_1/alpha_2/4*c_{-,-}/3*phi_sift^{cop,-1} checks,
+  2,970 odd-CRT Z[zeta_{pM}], 384 even-CRT Z[zeta_{4M}], and 673 cusp/W_S checks.
+- Strict AST Hygiene Check:
+  - float literals / float() calls: 0
+  - assert statements:              0
+  - bare '/' (ast.Div):             0
+  - unused function/method defs:    0
+- Stale label scan across both files: 0 occurrences of '6/7', 'mean-value',
+  'smooth on [-1', or '2/\pi'.
+
+================================================================================
+2. ADVERSARIAL VERIFICATION OF ROUND 3 MAJOR FINDINGS
+================================================================================
+
+[R3 MAJOR 1] Auxiliary-factor per-divisor comparison & explicit delta_0 / delta_0'
+-> STATUS: COMPLETELY RESOLVED (0 remaining gaps).
+
+Checked line-by-line (Proposition 3.1, lines 83, 85, 148–153):
+1. Divisor/gcd algebra:
+   With h = A_0 B_0 <= p^2 <= x^{2*delta_1}, g = (A, B), g_* = (A_0 A, B_0 B),
+   and (A', B') = 1: for every prime l, at least one of v_l(A'), v_l(B') is 0,
+   so v_l(g_*/g) = min(v_l(A_0) + v_l(A'), v_l(B_0) + v_l(B')) <= v_l(A_0 B_0),
+   proving g_*/g | h and hence 1 <= g_*/g <= h. Consequently
+     A_*' B_*' = (A_0 A' / (g_*/g)) * (B_0 B' / (g_*/g)) = h * (g/g_*)^2 * A' B',
+     x_*' = X / g_* = (g/g_*) * (X/g),
+   and the aspect ratio X_*'/Y_*' = X/Y = x/y = H is invariant.
+   Also U_{1,*}, W_{1,*} >= X^{1/2 - theta_0} / sqrt(h D^2) >= X^{1/2 - theta_0} / D_aux
+   > X^{1/6} by 1/2 - theta_0 - Delta_{aux, eff} > 1/6.
+   Moreover (A_0 B_0, q P_2^*) = 1 is inherited from the auxiliary-factor clause
+   and explicitly satisfied in Lemma 5.1 (p \nmid q P_2^*), ensuring CRT/Option-B
+   coprimality (A_*' B_*', q) = 1.
+
+2. Per-divisor factor comparisons against unaugmented (A', B') at scale X:
+   - Corner (0, 0):
+       (x_*')^{1 - 2*theta_0} / sqrt(A_*' B_*')
+         = ((g_*/g)^{2*theta_0} / sqrt(h)) * (X/g)^{1 - 2*theta_0} / sqrt(A' B')
+         <= (X/g)^{1 - 2*theta_0} / sqrt(A' B')
+     valid since 1 <= g_*/g <= h and 2*theta_0 < 1/2.
+   - Corner Tail & Option A zero modes:
+       (x_*')^{1/2 + theta_0} <= (X/g)^{1/2 + theta_0} (and A_*' >= 1).
+   - Option A (k != 0, l != 0):
+       (B_*')^{-1/4} * (x_*')^{3/4 - 3*theta_0/2}
+         = B_0^{-1/4} * (g_*/g)^{-1/2 + 3*theta_0/2} * (B')^{-1/4} * (X/g)^{3/4 - 3*theta_0/2}.
+     Since 2*theta_0 < 1/2 implies -1/2 + 3*theta_0/2 < -1/8 < 0, and B_0 >= 1,
+     g_*/g >= 1, the prefactor is actually <= 1 <= h^{1/4}; symmetrically for A_*'
+     on interchanged orientations. Summing over d_a d_1 d_2 <= D gives at most
+     h^{1/4} D X^{3/4 - 3*theta_0/2 + eps} <= (D h) X^{3/4 - 3*theta_0/2 + eps}
+     since h^{1/4} <= h.
+   - Spectral Option B:
+       (A_*' B_*')^{1/4} * (x_*')^{39/64 + theta_0}
+         = h^{1/4} * (g/g_*)^{71/64 + theta_0} * (A' B')^{1/4} * (X/g)^{39/64 + theta_0}
+         <= h^{1/4} * (A' B')^{1/4} * (X/g)^{39/64 + theta_0},
+     and summing over d_a d_1 d_2 <= D is absorbed into D_aux^{3/2} = (D h)^{3/2}
+     since h^{1/4} <= h^{3/2}.
+   - Note also: at scale X = x/p^j, Q_DI << q^3 h A' B' <= x^{O(1)}, |a_*'| <= 3 x_*',
+     and Y_0 >> (x_*')^{-1/2} >> X^{-10}, so all Mellin-Barnes and spectral bounds
+     carry over identically (including for Phi_1, Phi_2 in {lambda, r} and at gamma = 1).
+
+3. Explicit slack, epsilon, and delta_0' / delta_0 arithmetic:
+   With sigma_min = min slack of the 7 inequalities in (3.1), delta_0 = sigma_min/4,
+   delta_1 = (1/100)*min(sigma_min, gamma - 167/192, 1/20) <= 1/2000, and j in {0,1,2}:
+   - 1 - j*lambda >= 1 - 2*delta_1 >= 999/1000.
+   - 1 - gamma_eff = (1 - gamma)/(1 - j*lambda) <= (1 - gamma) + (25/192)*(2000/999)*delta_1
+     < (1 - gamma) + 0.27*delta_1 <= (1 - gamma) + 2*delta_1, and gamma_eff > 167/192.
+   - eta_eff - eta = eta*j*lambda/(1 - j*lambda) < (2000/999)*delta_1 < 4*delta_1
+     (since eta < 1 from (3.1)).
+   - Delta_{aux, eff} - Delta = (Delta*j*lambda + 2*delta_1)/(1 - j*lambda)
+     < ((2/3 + 2)*1000/999)*delta_1 < 2.67*delta_1 < 4*delta_1 (since Delta < 1/3).
+   - Worst-case slack loss across all 7 inequalities of (3.1) occurs in the regular
+     Option-B inequality: (5/2)*2 + (3/2)*4 + (1/2)*4 = 13*delta_1 <= 0.13*sigma_min
+     < (1/5)*sigma_min, leaving strict slack >= (4/5)*sigma_min = 0.80*sigma_min.
+   - Setting eps = (1/100)*sigma_min = 0.01*sigma_min: every error term in Steps 1–3
+     loses at most 4*eps = 0.04*sigma_min (Corner (0,0), Corner Tail, Option A zero
+     modes: <= eps; Option A stationary: <= 4*eps; Option B low/regular/exceptional:
+     <= 2*eps with contour shift epsilon_MB = eps/200), leaving net X-power saving
+     >= 0.76*sigma_min > 0.60*sigma_min = (3/5)*sigma_min = delta_0'.
+   - Converting back to x:
+       (1 - j*lambda)*delta_0' >= (999/1000)*(3/5)*sigma_min = 0.5994*sigma_min
+         > 0.50*sigma_min = 2*delta_0 > (1/2)*delta_0,
+     giving Y * X^{-delta_0'} = O(y p^{-j} x^{-delta_0/2}) uniformly for all p <= x^{delta_1}.
+
+[R3 MAJOR 2] Universal short-interval weight transport on ALL interchanged orientations
+-> STATUS: COMPLETELY RESOLVED (0 remaining gaps).
+
+Checked line-by-line (lines 87–91, 100–108, 111–120):
+- The transport is now stated universally BEFORE Steps 1–3 and applied consistently
+  whenever m_first = n'/g = B' m_2 (Pattern (0,1), swapped Corner (1,1) with
+  B' W > A' U, and Strips M1, M2, M3 when the middle pair factors n'):
+  - Unswapped (m_first = n/g): (x_0', W_0, H_0) = (x', W, H).
+  - Interchanged Polignac (sigma_0 = +1, 2 <= a <= 2x): n' = a + n gives
+    (n - x)/y = (n'/g - (x + a)/g)/y', so x_0' = (x + a)/g in [x', 3x'], W_0 = W,
+    and H_0 = x_0'/y' in [H, 3H].
+  - Interchanged Localized Goldbach (sigma_0 = -1, a = N = 2x + y): n' = 2x + y - n
+    gives (n - x)/y = 1 - (n'/g - x')/y', so x_0' = x', W_0(w) = W(1 - w) in
+    C_c^infty([1/1000, 999/1000]) with identical derivative norms ||W_0^{(m)}||_infty
+    = ||W^{(m)}||_infty and integral 997/1000, and H_0 = H.
+  - Rescaled Lemma 5.1 shifts a_0 = a/p^j preserve both regimes identically
+    (a_0 <= 2X for Polignac; a_0 = 2X + Y for Localized Goldbach), and signed
+    swapped shifts a'_swap = -sigma_0 a' are already handled uniformly via |a_red|.
+- Option A (lines 100–108): uses A' u v in [x_0', x_0' + y'], V_eff = y'/(A' U)
+  asymp V/H_0 asymp V/H, w = (A' g_1 r_3 u'' v - x_0')/y' in [0, 1], W_0(w), and
+  phase -(k(x_0' + y' w)/(q M A' g_1 r_3 u'') + l u''/(b r_2 M)), with zero H-loss
+  in phi_0 derivatives and exact van der Corput 2nd-derivative bound R^{-1/2}.
+- Spectral Option B (lines 111–120): uses (x_0', W_0, H_0) across BOTH unswapped
+  and interchanged orientations of Corner (1,1) and Strips M2/M3; the Mellin
+  transform of W_t((u - x_0')/y') on [x_0', x_0' + y'] integrates by parts cleanly
+  in w with H_0 in [H, 3H] to give (t d_t)^j \widehat{W}_t(i*tau) << (log x)^2
+  H^{-1} (1 + |tau|/H)^{-A}, and the y^{2 i tau} phase collapse is exact.
+
+================================================================================
+3. ADVERSARIAL VERIFICATION OF ROUND 3 MINOR FINDINGS (1–5)
+================================================================================
+
+[R3 MINOR 1] Complex integral identity for even parity kappa = 0, |t| <= 1 (line 134):
+- Replaced invalid complex mean-value theorem with exact integral identity
+  f(t; s) - f(-t; s) = int_{-t}^t d_v f(v; s) dv (valid since Re(iv - s/2) = eps/2 > 0
+  so f(v; s) is C^infty on R), giving |(f(t;s) - f(-t;s))/sinh(pi t)| <=
+  (2|t|/|sinh(pi t)|) * sup_{|v| <= |t|} |d_v f(v; s)| << T^{-1 + eps} log(2T)
+  << T^{-1/2} x^{eps/16}. -> RESOLVED.
+
+[R3 MINOR 2] Odd-parity prefactor regularity at t = 0 (line 133):
+- Replaced "smooth" with "continuous and bounded on [-1, 1] (with finite limit
+  1/pi at t = 0, since t/sinh(pi t) is smooth and (1 + |t|)^{-1} in [1/2, 1])".
+  -> RESOLVED.
+
+[R3 MINOR 3] Opposite-sign transform proportionality (line 126):
+- Now stated as proportionality \tilde{\phi}^-(t) \propto cosh(pi t) \int K_{2it}(y)
+  \tilde{\phi}(y) dy/y with Drappeau eq. (4.11) prefactor 8 i^{-\kappa} cosh(pi t).
+  -> RESOLVED.
+
+[R3 MINOR 4] Lemma 5.1 Range 1 endpoint delta_* = min(delta_1, z_*/2) (lines 170, 172):
+- Every prime p in [Y_0, x^{delta_*}] coprime to q P_2^* (and q P_2^*(z_*)) satisfies
+  p <= x^{z_*/2} < x^{z_*} <= x^z, so p cannot be split and is strictly inert.
+  Package #45's pointwise inert inequality lambda(p^2 m) <= 2 lambda(m) + (log p) r(m)
+  (verified for both even and odd v_p(m)) and inert local factors hold uniformly
+  without any p <= (log x)^{12} restriction.
+- Remainder sum: delta_* <= delta_1 <= (1/100)*sigma_min = (1/25)*delta_0, so
+  x^{delta_*} * y * x^{-delta_0/2} <= y * x^{-(23/50)*delta_0} << y * x^{-(2/5)*delta_0}
+  = o(S(a) y). Range 2 starts at fixed positive power x^{delta_*}. -> RESOLVED.
+
+[R3 MINOR 5] Stale docstring in exact_compressed_EUB (certifier line 884):
+- Updated to "gamma in (167/192, 1)". -> RESOLVED.
+
+================================================================================
+4. FULL-MANUSCRIPT & CERTIFIER REGRESSION SWEEP
+================================================================================
+- Section 0: All piecewise formulas (0.1)–(0.2), breakpoint 15/16, interior
+  milestones, localized Goldbach coordinate N = 2x + y, and table entries P1–P9
+  verified exact.
+- Section 5: Burgess r = 3 (Lemma 5.2), K! Unordered Decreasing-Prime No-Jump
+  (Lemma 5.3), Selberg 1D bound (Lemma 5.4), 4-case Macroscopic Cofactor Sieve
+  (Lemma 5.5A), Decreasing-Prime Prefix Smooth Tail (Lemma 5.5B, noting b v^c < 1
+  forces v < 1 automatically), and every coefficient of Proposition 5.5 (5.9)
+  verified term-for-term against exact_compressed_EUB and exact_tail_short.
+- Section 6: Universal Theorem 1B parameter-selection inequalities (line 285),
+  polytope vertex checks (Module 4), exact integer cross-multiplied No-Jump
+  verification (line 1154), and monotonicity of Theta_eval = 10^{-min(th_exp, 40)}
+  all verified rigorously.
+- No new flaws or regressions were introduced by the Round 4 revisions.
+
+================================================================================
+VERDICT: 0 CRITICAL, 0 MAJOR, 0 MINOR
+================================================================================

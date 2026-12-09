@@ -1,0 +1,13 @@
+# Preserve exact byte-for-byte contents of all 49 frozen theorem packages
+# (proofs, pure exact-Q certifiers, and adversarial audit logs) across OSes
+# so every pinned SHA-256 digest matches identically on Windows, macOS, and Linux.
+pillars/** -text
+
+# Normalize top-level repo metadata files to LF
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+verify_all_frozen_packages_exact_Q.py text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

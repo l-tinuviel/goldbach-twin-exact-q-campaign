@@ -1,0 +1,17 @@
+Package #37 resolves all three MAJOR and all four MINOR findings from Round 2. All three requested runs exited **0**, and independent recomputation from the exact fractions matched **36/36** Theorem 3 comparison factors. All **120/120** displayed decimal entries in the three manuscript tables matched default-scale stdout.
+
+The unmodified certifier ran under the specified Python 3.12.0 executable with `-B -W error -O`. The factors below are the reported lower bounds.
+
+| Invocation | Exit | Twin conductor winner vs. Chen + FG | Twin conductor winner vs. pure Chen | Goldbach density factor | Goldbach correlation factor |
+|---|---:|---|---|---:|---:|
+| `--scale 1` | 0 | Chen + FG ≥ 1.0031× | \(S_\alpha\) ≥ 1.0696× | ≥ 12.9363× | ≥ 21.3214× |
+| Default `scale=2` | 0 | \(S_\alpha\) ≥ 1.0658× | \(S_\alpha\) ≥ 1.1428× | ≥ 10.1532× | ≥ 16.7193× |
+| `--scale 3` | 0 | \(S_\alpha\) ≥ 1.0847× | \(S_\alpha\) ≥ 1.1629× | ≥ 9.6252× | ≥ 15.8488× |
+
+**MAJOR findings.** The Chen proof explicitly divides the weighted count by \(\Pi(x)\) before bounding the normalized penalty. Theorem 3 selects the Twin conductor winner from exact fractions before rounding. The default comparison floors are gated by `scale == 2`, so scale 3 correctly passes with Goldbach factors below 10 and 16. [Chen proof](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/siegel_pretentious_parity_breaking_proof.md:123) · [Scale guards and winner selection](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_siegel_pretentious_parity_breaking_exact_Q.py:1849)
+
+**MINOR findings.** The pure-Twin conductor factor of **≥ 1.1428×** appears in both default stdout and the Theorem 3 table. All three Chen rows label the rounded bound `zero-penalty sufficient delta_corr < ...`. The sign-check docstring gives \(W(t)=\omega(\min(t,1-t))\) and covers balanced semiprimes. Both theorem banners print `limsup(L(1,chi)*log(x))` at every tested scale. [Theorem 3 table](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/siegel_pretentious_parity_breaking_proof.md:152) · [Correlation label](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_siegel_pretentious_parity_breaking_exact_Q.py:1804) · [Envelope docstring](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_siegel_pretentious_parity_breaking_exact_Q.py:1617)
+
+**AST purity and regression checks.** Independent AST inspection found **0 float literals, 0 `float` names, 0 `assert` statements, and 0 `ast.Div` nodes**. The only imports were `fractions`, `sys`, and `time`, all standard library. Every run passed all **854/854** local character-average identities and retained a maximum Chen weight of zero across **784 Twin** and **852 Goldbach** sign evaluations.
+
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR**

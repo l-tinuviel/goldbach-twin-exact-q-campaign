@@ -1,0 +1,5 @@
+The sole Round 3 MINOR finding is resolved. Section 1, line 28 cites `[PR20; LL26, eq. (24) & Lemma 4.3]` for the unconditional \(\delta_M=11/25\) and `[PR03; LL26, Lemma 4.4, eq. (39)]` for the GRH \(\delta_M=1/2\). The Primary Literature list includes `[LL26]` at line 179. [Section 1, line 28](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/linnik_goldbach_bases_4_8_9_proof.md:28) · [Bibliography, line 179](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/linnik_goldbach_bases_4_8_9_proof.md:179)
+
+The certifier’s freshly computed SHA-256 matches Round 2 exactly: `844C370F1BC89CD9C80E8C1BF6C8D10FE3273C7279275060FDC707617E68E275`.
+
+**ROUND 4 verdict — ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR findings.**

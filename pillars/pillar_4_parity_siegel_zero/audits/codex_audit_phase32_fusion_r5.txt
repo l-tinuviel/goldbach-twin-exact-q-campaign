@@ -1,0 +1,15 @@
+Both Round 4 findings are resolved. I found no remaining defect in the manuscript or the exact-\(\mathbb Q\) certifier, taking the manuscript’s declared upstream analytic results as inputs. All **35 published table rows** reproduced at the default scale.
+
+- **m1 — resolved.** Both engines rejected `z0_bv_error_s(87700, 27000, is_2step=True)` with the outer bound omitted. They also rejected explicit `None`, zero, and negative bounds. Each accepted a positive bound at the exact \(s=S_{\max}\) boundary and rejected the next coordinate unit beyond it. The published caller supplies `tmid_q=250000`. [Two-step guard](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_route_ab_fusion_exact_Q.py:690)
+- **m2 — resolved.** Both inner integrators use `tbl.S_MAX + 1`. With \(R=\mathrm{BV}_Q-b_1-b_2\), the condition \(s=R/t_3-1\ge S_{\max}\) gives exactly \(t_3\le\lfloor R/(S_{\max}+1)\rfloor\) on the integer grid. I observed both routines split at **4762** in the Round 4 Twin example with `S_MAX=20`. I also tested both engines at endpoints 14, 16, and 20 with integration caps below, at, and above the cutoff. [Lower-sieve integral](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_route_ab_fusion_exact_Q.py:717) · [Upper-sieve integral](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_route_ab_fusion_exact_Q.py:784)
+
+| Requested Python 3.12.0 invocation | Exit | Certifier-reported time |
+|---|---:|---:|
+| `-B -W error -O`, default `scale=2` | 0 | 71.250 s |
+| `-B -W error -O --scale 1` | 0 | 44.922 s |
+
+The independent AST scan returned **0 float literals, 0 `float` references, 0 assertions, and 0 division operators**. Imports were exactly `fractions`, `sys`, and `time`.
+
+The row-by-row comparison covered 15 sieve rows, 5 Theorem 1 rows, 3 Theorem 2 rows, and 12 hybrid rows, including displayed rounding, Chen ratios, active-witness counts, and selected weights. At each scale I independently reconstructed the signature sets, checked all **493** returned geometric witnesses and **102** simplex dual vectors, and cross-checked the semiprime kernels and Hardy–Littlewood enclosures. All six published Farkas ceilings passed. The manuscript’s parity-breaking conclusions retain their stated correlation and distribution hypotheses. [Proof manuscript](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/route_ab_fusion_proof.md)
+
+VERDICT: ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR

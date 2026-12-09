@@ -1,0 +1,17 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR in the Round 3 audit.** The revision at line 139 resolves the sole Round 2 finding uniformly over all retained shells. Both certifier hashes match.
+
+Write \(\delta=\delta_{\mathrm{HB}}\) and \(s=2/3-3\delta\). Line 127 gives \(X'\gg_a X/(\log X)^{K_0}\), and the four small factors at line 139 give \(M\ll X^{8\delta}\). Since \(Y'/M'=X'/M\) exactly,
+\[
+\frac{(Y'/M')^s}{X^{5/8+\rho}}
+\gg_a \frac{X^{\Delta}}{(\log X)^{K_0s}},
+\qquad
+\Delta=\frac1{24}-\frac{25}{3}\delta+24\delta^2-\rho.
+\]
+Both regimes have \(0<\delta\le10^{-6}\) and \(0<\rho<\delta/100\), so \(\Delta>1/25\). The ratio therefore tends to infinity uniformly in the shell. This proves the strict inequality \(d\le X^{5/8+\rho}<(Y'/M')^s\) required for the stated application of Maynard’s Proposition 5.2. [Manuscript, line 127](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/admissible_linear_forms_ap_plus_b_pascadi_proof.md:127) · [Manuscript, line 139](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/admissible_linear_forms_ap_plus_b_pascadi_proof.md:139) · [Maynard, Proposition 5.2, p. 7](https://arxiv.org/pdf/2006.07088#page=7)
+
+I recomputed SHA-256 from each certifier on disk and compared it with the digest printed in the manuscript.
+
+| Certifier | SHA-256 on disk | Manuscript |
+|---|---|---|
+| `certify_twin_upper_exact_Q.py` | `04A1D0EBF093F6FE0D22D987877A8005F9F23AF38A06B803667CFC992DAF78E3` | Matches lines 4 and 195 |
+| `certify_twin_chen_pascadi_exact_Q.py` | `BFD0F49A4415606A248A672970CF7BB575323E73CA4CD15D4010FB16E7735D12` | Matches lines 5 and 196 |

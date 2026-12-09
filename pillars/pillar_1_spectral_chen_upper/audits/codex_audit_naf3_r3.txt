@@ -1,0 +1,6 @@
+**Round 3 verdict — ACCEPT.** Both Round 2 findings are closed. Remaining issues: **0 CRITICAL, 0 MAJOR, 0 MINOR**.
+
+- Line 782 now reads `# (a) Small m = 6`. Restoring `Minimal` in memory reproduced the Round 2 SHA-256 exactly, confirming this was the certifier’s only change. [Certifier, line 782](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_naf3_exact_Q.py:782)
+- Line 75 correctly gives \(C_1^{\mathrm{crit}}\ge 2(2.245973)=4.491946\) for \(\operatorname{Re}(z^3)\) alone. For \(|z|^2\operatorname{Re}(z)\) alone, I reproduced the 381-modulus estimate \(5.028020756\ldots\) and the conservative lower bound \(4.991377761\ldots\) after including the tail bound and the \(10^{-4}\) charge. These support the revised wording \(\approx 5.03\) and \(\ge 4.99\), respectively. [Revised comparison](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/naf3_prime_diff_proof.md:75) · [Proposition 3(2)](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/hamming4_prime_diff_proof.md:53)
+
+The recomputed SHA-256 is `F9785F7052A4BF1BE2D99B26332B6ECAD95F8E50B660D63CD5E68AC2862BE920`, matching both occurrences in the proof. The certifier passed under `python -B -W error -O` with exit code `0`.

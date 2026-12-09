@@ -1,0 +1,12 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR.** Both Round 2 findings are closed. I used the same audit scope as Round 2, treating the upstream analytic packages as frozen inputs and checking their application in the master manuscript.
+
+1. **Shift ranges.** Lines 1 and 64 now give \(0<h\le ax\) for \(ap+h=P_2\) and \(0<h\le(1-\eta)ax\) for \(ap-h=P_2\). These agree with all four bounds in (1.3)–(1.6). Line 87 covers the positive endpoint \(h=ax\) by increasing \(x\) to \(x+1/(2a)\). This adds at most one prime and strengthens the roughness cutoff. [Title](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/master_linear_goldbach_and_uniform_chen_proof.md:1>) · [Theorem 2](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/master_linear_goldbach_and_uniform_chen_proof.md:64>) · [Endpoint argument](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/master_linear_goldbach_and_uniform_chen_proof.md:87>)
+
+2. **Cutoff and normalization.** Line 119 sets \(z_0=1/500\) before its first use and defines \(\Pi(X)\) in both modes. In Mode G it is \(\Pi^{\mathrm G}_{a,b,\ell}(N)\). In Mode R it is \(\Pi^{\mathrm R}_{a,h,\ell}(X/a)\), whose argument is exactly \(x\) because \(X=ax\). This agrees with the strip estimate at line 151 and the theorem denominators. [Definitions](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/master_linear_goldbach_and_uniform_chen_proof.md:119>) · [Strip estimate](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/master_linear_goldbach_and_uniform_chen_proof.md:151>)
+
+I recomputed SHA-256 from both files on disk. The digests match the manuscript at lines 4–5 and their repetitions at lines 217, 222, and 223.
+
+| Frozen certifier | SHA-256 computed in Round 3 |
+|---|---|
+| [Goldbach Chen v2](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_goldbach_chen_v2_exact_Q.py>) | `8101556F90EE7389FC6E45C4AB38DDA994D152964E0DF9AFE1111608E8448C87` |
+| [Uniform Polignac Chen](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_uniform_polignac_chen_exact_Q.py>) | `D31E4F25FA9D12DAD7C4183FE254D816659ECF8AE60075F99101D62EC56AA20C` |

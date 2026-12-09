@@ -1,0 +1,10 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR.** Both Round 2 findings are resolved. All four theorem bounds reproduced, and the certificate uses no external numerical \(R_0\) bound.
+
+1. **Exact denominators and total.** The manuscript and the actual program output show `/10^12` on each of the five tail pieces. I independently summed their numerators to \(8{,}833{,}136{,}780\). Multiplication by \(16/5\) gives \(28{,}266{,}037{,}696\) exactly. Adding the finite numerator gives \(1{,}964{,}879{,}799{,}760\). The program prints this exact total before `=>`, yielding \(R_0\le 1.964879799760<1.96487980\). [Proof, lines 97–102](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/naf3_self_contained_proof.md:97) · [Certificate output statements](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_naf3_self_contained_exact_Q.py:1169)
+2. **Attribution.** The introduction correctly attributes the historical product endpoint \(1.2784421041\) to Pintz’s Lemma \(2''\), as quoted by Platt–Trudgian. Johnston–Trudgian’s equation (17) states the rounded interval \(1.93642<R_0<1.93656\). I checked both passages. [Proof, line 3](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/naf3_self_contained_proof.md:3) · [Platt–Trudgian, §1](https://arxiv.org/pdf/1404.5669#page=2) · [Johnston–Trudgian, equation (17)](https://arxiv.org/html/2605.17825v2#S3.E17)
+
+The unmodified 47,359-byte certificate ran under **CPython 3.12.13** with `-B -W error -O`. It exited **0**, emitted **zero warnings**, and reported **80.751 s**. An independent AST walk found **0 float literals, 0 `float` names, 0 `Assert` nodes, and 0 `Div` nodes**. The SHA-256 of the file matches the manuscript exactly.
+
+`92F65AC047C94961447B59A8CDBDB3EC0BF4B7F4A6C47576E7986828FE783FA9`
+
+I independently reproduced \(B_0=1.297151350245633753656359097220442528<1.29715136\). The normalized lower bounds reproduced at **0.9744** and **1.7714** for Theorem 1, and **0.2013** (Lichtman) and **0.3079** (Mode R) for Theorem 2. Each clears its stated threshold.

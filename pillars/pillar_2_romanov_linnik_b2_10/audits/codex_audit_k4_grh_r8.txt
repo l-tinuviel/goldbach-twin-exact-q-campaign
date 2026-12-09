@@ -1,0 +1,17 @@
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR findings.**
+
+Both Round 7 findings are fully resolved in the manuscript. Both numerical lower bounds follow under GRH using the cited upstream theorems.
+
+- **Line 239.** For \(r=1\), the valid shift is \(-(-2)^\nu\). Two shifts therefore agree modulo \(d>1\) exactly when their exponents agree modulo \(\operatorname{ord}_d(-2)\). The revision correctly identifies the limiting divisor density as \(w_1(d)/\operatorname{ord}_d(2)=1/\operatorname{ord}_d(-2)\) and attaches \(O(1/L)\) to the finite-\(L\) proportion. Removing the \(L\) diagonal pairs from \(L^2\) ordered pairs changes that proportion by \(O(1/L)\). [Manuscript, line 239](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k4_grh_proof.md:239>)
+- **Line 252.** Since \(2\) has order \(3\) modulo \(7\), its powers cannot attain \(-1\) modulo \(7q_1\). Equation (4.1) then gives \(w_1(7q_1)\in\{\tfrac12,1\}\), hence \(w_1(7q_1)\le1\). The four tail contributions sum to \(2+\tfrac13+\tfrac15+\tfrac1{15}=\tfrac{13}{5}\). [Manuscript, line 252](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k4_grh_proof.md:252>)
+
+**Certifier integrity.** The independently computed SHA-256 matches line 15 exactly: `3A0CD2D5EED9B86D291CACE99CD3B4D7770828CF6B9B9013899AA8D9F612F147`. The certifier exited **0** under CPython 3.12.16 with `-B -W error -O` in **72.636 seconds**. An independent AST inspection confirmed all four reported zero counts. [Manuscript, lines 15–16](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k4_grh_proof.md:15>)
+
+**Full-manuscript check.** I checked the GRH arc estimates against their sources and traced the transfer to the restricted prime interval, the \(2^{-4}\) sign normalization, the three residue-class second moments, and the major-arc subtraction. I also independently recomputed the finite Gram contributions for all 121 admissible moduli using the divisor formula for Ramanujan sums. With the reproduced singular-series bounds, this gives the following strict margins. [Pintz–Ruzsa, Lemmas 1–2](https://www.impan.pl/shop/publication/transaction/download/product/83286#page=2) · [Li–Liu, Lemma 4.4](https://arxiv.org/html/2610.15784v1#S4) · [Manuscript, final inequalities](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/signed_linnik_k4_grh_proof.md:297>)
+
+| \(\delta_M\) | Recomputed \(2\Delta/\lambda\) | Claimed coefficient |
+|---|---:|---:|
+| \(\tfrac12\) | \(0.34404794628003127\ldots\) | \(0.344047\) |
+| \(0\) | \(0.32483554496552971\ldots\) | \(0.324835\) |
+
+Both strict gaps absorb the final \(o(1)\) for all sufficiently large even \(N\).

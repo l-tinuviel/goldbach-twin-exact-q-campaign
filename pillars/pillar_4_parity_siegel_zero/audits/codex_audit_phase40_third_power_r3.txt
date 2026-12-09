@@ -1,0 +1,40 @@
+**Minor revision.** Both Round 2 major findings and all four Round 2 minor findings are closed in substance. The revised affine sieve covers the progressions in Terms 4 and 5, and the weighted remainder is \(o(\mathfrak S(a)x)\). I found four minor defects in the wording and intermediate estimates of Proposition 5.5. Their corrections preserve the coefficients in (5.8) and all five certified margins.
+
+### Remaining findings
+
+1. **MINOR — Term 1 uses an incorrect pointwise logarithmic bound in reversed Polignac.** With \(n'=pm\) and \(X=x/m\), one has \(p/X=n'/x\), which can exceed \(1\). The valid weight bound is \(\log(3X)\log(3x)\). For a concrete check of the interval geometry, take \(x=10^6\), \(n=995009\), \(m=967\), \(p=2851\), and \(a=1761908\). Then \(n'=pm=n+a\), all three of \(n,m,p\) are prime, and \((\log p)\log n>109.86\), while \((\log X)\log(3x)<103.53\). Since \(X\ge x^{z'}/3\), the replacement costs a relative \(1+O_{z'}(1/\log x)\). The coefficient \(16/z'\) survives. [Term 1](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:288)
+
+2. **MINOR — Several coefficient labels drop the orientation sign.** The displayed forms have signed second leading coefficient \(A_2=\sigma_0m\) in forward Term 1, \(A_2=\sigma_0u\) in the Term 4 progression, and \(A_2=\sigma_0p_0u\) in the Term 5 progression. The accompanying labels give their absolute values. The forms themselves give the claimed absolute determinant and singular series. For the one-dimensional applications, writing Lemma 5.4 with either signed intercept would also make the reversed Polignac use of \(p_0m-a\) explicit. [Lemma 5.4](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:270) · [Term 4](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:292) · [Term 5](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:297)
+
+3. **MINOR — The cofactor estimate mislabels its parameter dependence.** The displayed \(2+\lfloor1/z'\rfloor=O_z(1)\) does not follow when \(z'\) varies with \(z\) fixed. Using \(O_{z'}(1)\) and \(1+O_{z'}(Y_0^{-1})\) throughout that sentence proves the required \(1+o(1)\) for each fixed parameter choice. The weighted remainder already uses the correct subscript. [Cofactor and remainder bounds](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:287)
+
+4. **MINOR — The pointwise description of \(E_2(p_0m)\) should specify \(m>1\).** At \(m=1\), the defining convolution gives \(E(p_0)=0\), whereas \((\log p_0)r(1)=\log p_0\). This endpoint is absent from every application because both \(n,n'\gg x\) on the support of \(W\) and \(p_0<x^{z'}\). Adding \(m>1\) makes the stated decomposition exact. [Definition of \(E\)](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:65) · [Decomposition](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:283)
+
+### Disposition of the six Round 2 findings
+
+| Round 2 finding | Round 3 verification |
+|---|---|
+| **MAJOR 1 — \(E_1\) and prime selection** | **Closed.** On squarefree composite rough \(n\), the convolution gives exactly \(\sum_{p\mid n}(\log p)r(n/p)\). Term 1 retains those weights. In Term 3 and the first half of Term 4, choosing a maximizing prime gives \(E_1(n)\le r(n/p)\sum_{\ell\mid n}\log\ell=(\log n)r(n/p)\). Any tie can be settled before enlarging the nonnegative sieve sum. |
+| **MAJOR 2 — Affine Selberg sieve** | **Closed.** A content prime below \(D\) makes the sifted set empty. Otherwise division by the contents preserves the sifted set, and the primitive pair has one root at \(p\mid A'_1A'_2\Delta'_L\) and two elsewhere. This includes one root at \(2\). The primitive singular series is bounded by \(\mathfrak S(\lvert A_1A_2\Delta_L\rvert)\). Substitution in the two progressions gives determinant \(a\) in each case. Term 2 uses the weighted one-dimensional lemma. The remaining terms give \(16/z'\), \(8/(z')^2\), three contributions of \(32/z'\), and \(32(z'/(z-z'))^2\), with the Term 1 logarithm corrected above. |
+| **MINOR 1 — Proposition 4.2** | **Closed.** The residual ratio is \((1-p^{-2})/(1-(p-1)^{-2})>1\). For split \(p\nmid a\), the mixed log derivative is \(-[p\log p/(p^2-1)]^2\), whose absolute sum converges. At split \(p=2\), the finite geometric sum in (4.1) and its first two derivatives are uniformly bounded in \(v_2(a)\). |
+| **MINOR 2 — Salié evaluation** | **Closed.** The inner sum has the factor \(\tau(\chi_p)\chi_p(\alpha_p)\). At \(y=0\) the outer factor vanishes, producing the displayed subtraction when the \(z\)-sum is completed. Gauss completion gives exactly \(\chi_p(-c)S(a',\overline{4c};p)\). I independently checked 3,316 Salié identities and 334 completed identities by exact cyclotomic coefficient comparison, including \(a'\equiv0\). [Salié evaluation](https://people.math.ethz.ch/~kowalski/exponential-sums-elementary.pdf#page=28) · [Weil bound](https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf#page=14) |
+| **MINOR 3 — Lemma 5.1** | **Closed.** The standalone statement explicitly assumes both (3.1) and \(3\le q\le x^\eta\). [Lemma 5.1](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:221) |
+| **MINOR 4 — Module 4** | **Closed.** Executable rational checks verify the positive corner slope \(1/50\), the constant \(1/6\) and slope \(-9/50\) of \(2\theta\), and \(1/6<1/2\). Since \(\delta>0\), the strict inequality \(2\theta<1/6\) follows. [Module 4 checks](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_third_power_siegel_exact_Q.py:636) |
+
+For the weighted remainder, the level cap gives \(D^2\log^2 D\ll X'/\log^6x\). In the small-\(p'_0\) branch of Term 4, \(X'\ge X^{3/4}\) and \(D\le X^{1/4}\), so the same cap holds for large \(x\). The weights cost \(O_{z'}(\log^2x)\), and the outer reciprocal sums cost \(O(\log x(\log\log x)^2)\). Their product gives the claimed \(O_{z'}(x(\log\log x)^2/\log^3x)=o(\mathfrak S(a)x)\) uniformly in \(q\) and \(a\), since \(\mathfrak S(a)\ge2C_2\). [Equation (5.9) and its summation](C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/third_power_siegel_twin_goldbach_proof.md:286)
+
+### Independent execution
+
+Both runs exited **0** under the supplied **Python 3.12.0** interpreter. The independent AST walk found zero float literals, `float()` calls, `assert` statements, and true-division operators. All 29 defined functions are reachable from `main`, and all five imports are in the standard library.
+
+| Check | `--scale 1` | `--scale 2` |
+|---|---:|---:|
+| Divisor-identity triples | 1,026 | 2,052 |
+| Corner-sign checks | 96 | 96 |
+| Fundamental discriminants | 75 | 122 |
+| \(f_4(12)\) lower bound | 0.603357 | 0.606973 |
+| \(F_2(12)\) upper bound | 1.018874 | 1.009026 |
+| Smallest Twin margin | 0.437622 | 0.452530 |
+| Smallest Goldbach margin | 0.287020 | 0.296959 |
+
+VERDICT: 0 CRITICAL, 0 MAJOR, 4 MINOR

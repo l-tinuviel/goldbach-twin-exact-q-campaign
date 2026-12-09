@@ -1,0 +1,10 @@
+Both Round 3 MINOR findings are resolved.
+
+1. **Row-generator endpoint.** The docstring now includes \(n=x\) when `hi_cut < 1` and correctly describes strict intersection with \(\sum t_i=1\) when `hi_cut == 1`. For both certified partitions, every box whose lower endpoints sum to 1 would require a repeated prime to attain that sum. The strict filter therefore covers squarefree composites at the endpoint. [Certifier, line 1653](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/certify_zero_p4_weighted_type2_exact_Q.py:1653>)
+2. **Divergence parameter.** The proof now specifies \(c(M)=e_6+Me_{12}\) as \(M\to\infty\). Along this family the denominator is fixed and negative, and \(b_{12}<0\) sends the numerator to \(-\infty\). The quotient therefore tends to \(+\infty\), as claimed. [Proof, line 140](<C:/Users/A/.gemini/antigravity/brain/26eaac9a-f27c-4ba8-bda8-d744c5485546/scratch/zero_p4_weighted_type2_proof.md:140>)
+
+The independent AST scan returned **0/0/0/0** for float literals, `float` names, `assert` statements, and `ast.Div` nodes. The only imports were `fractions`, `sys`, and `time`, all standard library.
+
+The specified Python 3.12.0 executable ran with `-B -W error -O` at the default `scale=2`. All certificates passed in **67.812 s**, with exit code **0**. All **14 manuscript table rows** matched the run. The C1 diagnostics, term count, switching description, and Corollary 1.2 also passed their regression checks.
+
+**ACCEPT — 0 CRITICAL, 0 MAJOR, 0 MINOR**
