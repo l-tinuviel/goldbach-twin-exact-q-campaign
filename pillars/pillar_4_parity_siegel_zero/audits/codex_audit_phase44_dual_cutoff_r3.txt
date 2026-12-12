@@ -1,0 +1,395 @@
+# Round 3 final referee report — Phase 44, Package #50
+
+**Recommendation: Accept within the scope of the requested verification.**
+
+All eight Round 2 findings have been substantively resolved. Both exact-Q executions passed. Independent checks of the revised mathematical arguments, affine envelopes, numerical presets, AST purity and manuscript hashes found no new defect affecting the conclusions.
+
+## 1. Disposition of every Round 2 finding
+
+| Finding | Revised lines | Assessment |
+|---|---:|---|
+| R2-M1 — Physical shift comparability | Manuscript 108–116 | **RESOLVED** |
+| R2-m1 — Modular substitution | Manuscript 173–175 | **RESOLVED** |
+| R2-m2 — Effective shift exponent | Manuscript 116, 201–208 | **RESOLVED** |
+| R2-m3 — Strip M1 low-range zero modes | Manuscript 162 | **RESOLVED** |
+| R2-m4 — Explicit zero-mode inheritance | Manuscript 184 | **RESOLVED** |
+| R2-m5 — Smooth-tail hypotheses | Manuscript 219–221 | **RESOLVED** |
+| R2-m6 — Universal affine certification | Certifier 1190–1309 | **RESOLVED** |
+| R2-m7 — Documentation and coverage | Certifier 17–21, 252–257, 1175–1177 | **RESOLVED** |
+
+## 2. Mathematical verification
+
+### R2-M1 — Physical comparability
+
+Proposition 3.1 now explicitly separates the positive and negative orientations.
+
+| Regime | Shift | Resulting support of \(n'\) |
+|---|---|---|
+| Uniform/growing Polignac | \(2\le a\le 2x^\beta\) | \(n'=n+a\asymp x>0\) |
+| Fixed Polignac | Fixed positive even \(a\) | \(n'=n+a\asymp_a x>0\) |
+| Full Goldbach | \(a=x\) | \(x/1000\le n'\le999x/1000\) |
+| Localized Goldbach | \(a=2x+y\) | \(x+y/1000\le n'\le x+999y/1000\) |
+
+The negative orientation explicitly requires \(\beta_{\mathrm{shf}}=1\) and \(C_a=3\).
+
+The Round 2 counterexample
+\[
+\sigma_0=-1,\qquad \gamma=1,\qquad a=2
+\]
+is excluded for sufficiently large \(x\).
+
+Both the arithmetic functions and inherited archimedean logarithms now have the required positive arguments.
+
+**Resolved completely.**
+
+### R2-m1 — Correct Kloosterman substitution
+
+Writing \(k=s_2k_1\) and \(s=s_1s_2\), the revised substitution \(x\mapsto bs_1x\) gives
+
+\[
+k\overline{bs}\,(bs_1x)=k_1x
+\]
+
+and
+
+\[
+\ell a''\overline{bsB''}\,
+\overline{bs_1x}
+=
+\ell a''\overline{b^2s_1^2s_2B''}\,\bar x.
+\]
+
+Consequently, the displayed identity follows directly.
+
+I independently checked **19,124 modular phase identities**, including composite moduli, signed shifts and \(b\in\{1,4,8\}\). All passed.
+
+**Resolved completely.**
+
+### R2-m2 — Effective shift exponent
+
+The general auxiliary clause correctly retains
+
+\[
+\beta_{\mathrm{eff}}
+=\min\left(1,\frac{\beta}{1-j\lambda}\right).
+\]
+
+The special Lemma 5.1 applications separately observe that
+
+\[
+|a_0|
+\le C_aX^\beta p^{-j(1-\beta)}
+\le C_aX^\beta.
+\]
+
+The manuscript therefore correctly permits retention of the original exponent without asserting the previously false equality.
+
+The rescaling expenditure also remains correct:
+
+\[
+\frac{215}{16}\delta_1
+<14\delta_1
+<\frac15\sigma_{\min}.
+\]
+
+**Resolved completely.**
+
+### R2-m3 — Strip M1 low-range bookkeeping
+
+Line 162 now assigns the frequency contributions correctly.
+
+| Frequencies | Bound, suppressing epsilon losses | Controlling inequality |
+|---|---|---|
+| \(k=0\) | \(yDq^{1/2}x^{-1/2+\theta_0}\) | I6 |
+| \(k\ne0,\ell=0\) | \(yDq^{1/2}x^{-1/2+\theta_0}\) | I6 |
+| \(k\ne0,\ell\ne0\) | \(H^{1/2}Dq^{1/2}x^{3/4-3\theta_1/2}\) | I2 |
+
+I checked the source estimates against Package #46 lines 143–146 and Package #49 lines 100–108.
+
+The Round 2 stress parameters with \(\theta_0=\theta_1=1/5\) no longer expose an invalid absorption.
+
+**Resolved completely.**
+
+### R2-m4 — Remaining zero-frequency contributions
+
+Line 184 explicitly restores both omitted inheritance statements.
+
+| Block | Inherited contribution | Source |
+|---|---|---|
+| Corner \((1,1)\), \(k=0\) | Exact \(\widetilde{\nu}\) main term | #49 line 111 |
+| Corner \((1,1)\), \(k\ne0,\ell=0\) | \(yDq^{-1/2}x^{-1/2-\theta_0+\varepsilon}\) | #49 line 111 |
+| M2/M3 zero modes | \(yDq^{1/2}x^{-1/2+\theta_0+\varepsilon}\) | #49 line 115 |
+
+Each error is controlled by I6. The inherited spectral exponents satisfy
+
+\[
+0\le\theta_0\le\frac{\theta_0+\theta_1}{2}.
+\]
+
+**Resolved completely.**
+
+### R2-m5 — Smooth-tail hypotheses
+
+Section 3 now includes the complete relevant parameter restrictions:
+
+\[
+0<t\le\Theta\le1,\qquad
+0<u_0\le\frac12,
+\]
+
+\[
+\frac{\eta}{3}<\mu<\frac12,\qquad
+K=\left\lceil\frac{\mu}{z'}\right\rceil\ge3,
+\]
+
+\[
+K!\mu\Theta B_K^{\mathrm{ub}}(u_0)<u_0^K,
+\]
+
+\[
+1-\gamma<\alpha<\frac14,\qquad
+0<z'<z<\frac{\alpha_{\mathrm{sh}}}{8},
+\]
+
+alongside the Selberg inequalities and short-interval geometric-tail conditions.
+
+I independently checked all ten presets against these restrictions, including the restored upper bound on \(\alpha\).
+
+For the six short-interval presets, the minimum verified domain margins are
+
+\[
+\min(R-\alpha)=\frac{12067}{27600}>0,
+\qquad
+\min c=3.
+\]
+
+All required geometric ratios are strictly below one.
+
+The universal construction also satisfies
+
+\[
+\alpha=1-\gamma_{\mathrm{lo}}+\frac1{50}
+<\frac16+\frac1{50}<\frac14.
+\]
+
+**Resolved completely.**
+
+## 3. R2-m6 — Independent affine-envelope verification
+
+### 3.1 Active candidates
+
+I independently expanded the seven affine candidates and verified equality and minimality at both endpoints of every segment.
+
+| Regime | Segment | Active candidate | Result |
+|---|---|---|---|
+| Uniform | \([167/192,15/16]\) | \(S_3\) | PASS |
+| Uniform | \([15/16,1]\) | \(D_3\) | PASS |
+| Twin | \([5/6,39/46]\) | \(S_3\) | PASS |
+| Twin | \([39/46,89/98]\) | \(S_4\) | PASS |
+| Twin | \([89/98,1]\) | \(D_4\) | PASS |
+
+Because each candidate difference is affine, endpoint nonnegativity proves nonnegativity throughout the corresponding closed segment.
+
+The revised implementation explicitly performs these checks at lines 1217–1223 and 1263–1269.
+
+### 3.2 All seven algebraic slopes
+
+An independent symbolic evaluation of the candidate expressions extracted from the Python AST produced the following coefficients.
+
+| Candidate | \(\gamma\)-coefficient | \(\beta\)-coefficient | Constant |
+|---|---:|---:|---:|
+| \(S_3\) | \(6\) | \(-7/32\) | \(-5\) |
+| \(S_4\) | \(73/16\) | \(0\) | \(-121/32\) |
+| \(S_5\) | \(5\) | \(-7/32\) | \(-4\) |
+| \(D_3\) | \(39/8\) | \(-21/128\) | \(-4\) |
+| \(D_4\) | \(243/64\) | \(0\) | \(-395/128\) |
+| \(D_5\) | \(33/8\) | \(-21/128\) | \(-13/4\) |
+| \(T_6\) | \(1\) | \(0\) | \(0\) |
+
+All seven slopes are nonpositive and independent of \(\gamma\). There are no mixed \(\gamma\beta\) terms.
+
+Accordingly, evaluating the endpoint difference at \(\gamma=1\), as implemented at lines 1290–1300, is sufficient to recover the exact slopes universally.
+
+I also independently recover
+
+\[
+R_5-R_3=\frac{1-\gamma}{2}\ge0
+\]
+
+and the positivity floor
+
+\[
+\boxed{\gamma_{\min}(\beta)=\frac{160+7\beta}{192}}.
+\]
+
+The general-real-\(\beta\) monotonicity claim is justified.
+
+### 3.3 Mutation testing
+
+I deliberately introduced defects into in-memory copies of the certifier.
+
+| Mutation | Detected |
+|---|---:|
+| Incorrect active candidate on either Uniform segment | 2/2 |
+| Incorrect active candidate on any Twin segment | 3/3 |
+| Incorrect computed slope for each candidate | 7/7 |
+
+All twelve mutations triggered certification failures.
+
+The endpoint tests also rejected competing candidates that agree at one shared breakpoint but fail at the opposite endpoint.
+
+**R2-m6 resolved completely.**
+
+## 4. R2-m7 — Documentation and coverage
+
+The revised documentation correctly records:
+
+- \(C_a=2,3,a\) in the respective shift regimes.
+- Prime-\(M\) coverage of the swapped completed-sum tests.
+- All eight strict inequalities in the preset verifier.
+
+The explicit odd completed-sum grids use prime \(M\in\{2,3,5,101\}\), and the even grids use prime \(M\in\{3,5,7\}\).
+
+I examined the remaining reference to I1–I7 in `eta_max_dual` at line 1030. It describes the limiting elimination. This is mathematically accurate because I8 is automatically satisfied there:
+
+\[
+\theta_0^*=\frac{1-\gamma}{2}
+\le\frac1{12}<\frac14.
+\]
+
+The actual preset verifier explicitly computes and enforces I8 at lines 1424 and 1432. I therefore find no surviving mathematical documentation defect.
+
+**Resolved completely.**
+
+## 5. Live exact-Q execution
+
+Both runs used the requested interpreter:
+
+```text
+D:\哥德巴赫猜想\goldbach-work\collab\w4_oddprime_53_103\local-python\python.exe
+```
+
+with `-B -W error -O`.
+
+| Check | Scale 1 | Scale 2 |
+|---|---:|---:|
+| Exit code | 0 | 0 |
+| Runtime | 156 ms | 578 ms |
+| Divisor identities | 257 | 899 |
+| Fundamental discriminants | 75 | 122 |
+| Local sign checks | 7,554 | 20,088 |
+| Swapped identity (3.3) | 544 | 5,280 |
+| Swapped odd CRT | 1,022 | 2,492 |
+| Swapped even CRT | 384 | 576 |
+| Original odd CRT | 912 | 2,970 |
+| Original even CRT | 256 | 384 |
+| Cusp checks | 673 | 673 |
+| \(f_4(12)\) lower bound | 0.603357 | 0.606973 |
+| \(F_2(12)\) upper bound | 1.018874 | 1.009026 |
+| Modules passed | **6/6** | **6/6** |
+
+Both executions concluded with the exact success message:
+
+```text
+ALL MODULES (M1-M6) PASSED IN PURE EXACT Q (0 float, 0 assert, 0 /).
+```
+
+The scale-1 timing difference from the manuscript's reference timing is ordinary runtime variation.
+
+## 6. Independent AST purity audit
+
+| AST check | Result |
+|---|---:|
+| Floating-point literals | 0 |
+| Complex literals | 0 |
+| `float` references | 0 |
+| `assert` statements | 0 |
+| True-division operators | 0 |
+| Non-stdlib imports | 0 |
+| Function definitions | 39 |
+| Definitions unreachable from `main` | 0 |
+
+The imports are `argparse`, `math`, `sys`, `time` and `fractions`.
+
+The new nested `affine_candidates` function is reachable and exercised.
+
+**AST purity passes.**
+
+## 7. SHA-256 verification
+
+The independently calculated raw-file digest is
+
+```text
+BFB84CDD6BE78415EB0FFCFB5553A51F2D813645B4729E2DDB303FF5F2E1139E
+```
+
+| Manuscript occurrence | Verbatim match |
+|---|---|
+| Line 3 | **YES** |
+| Line 242 | **YES** |
+
+Exactly two SHA-256 occurrences were found. Both match, including capitalization.
+
+## 8. Independent numerical preset verification
+
+I independently recomputed the eight strict exponent slacks, restored smooth-tail restrictions and exact factorial no-jump inequalities.
+
+| Preset | \(K\) | Minimum spectral slack | Binding | \(M_0=201\) LB | General LB |
+|---|---:|---:|---|---:|---:|
+| Q1 | 196 | \(3661/3480000\) | I3 | 0.458733 | 0.274269 |
+| Q2 | 288 | \(29/40000\) | I3 | 0.455064 | 0.270600 |
+| Q3 | 433 | \(733/1480000\) | I3 | 0.455207 | 0.270743 |
+| Q4 | 852 | \(11/40000\) | I3 | 0.455350 | 0.270887 |
+| Q5 | 417 | \(839/1960000\) | I3 | 0.458152 | 0.273688 |
+| Q6 | 591 | \(369/1160000\) | I3 | 0.457913 | 0.273449 |
+| Q7 | 96 | \(517/4080000\) | I4 | 0.479877 | 0.295413 |
+| Q8 | 284 | \(93/1120000\) | I4 | 0.462036 | 0.277572 |
+| Q9 | 189 | \(1/3700\) | I4 | 0.464190 | 0.279726 |
+| Q10 | 314 | \(1577/2960000\) | I4 | 0.461996 | 0.277532 |
+
+All ten published scale-1 margin pairs match exactly at the stated outward-rounded precision.
+
+The minimum margins remain strictly sufficient.
+
+| Scale | \(M_0=201\) minimum | General minimum |
+|---|---:|---:|
+| 1 | 0.455064 | 0.270600 |
+| 2 | 0.469749 | 0.280539 |
+| Required | 0.400000 | 0.250000 |
+
+The unrounded limiting main-term coefficient again gives
+
+\[
+\frac{997}{1000}F_2(12)_{\mathrm{UB}}^{-2}
+f_4(12)_{\mathrm{LB}}
+\ge 0.579467450843.
+\]
+
+The published \(0.579467\) lower bound is valid.
+
+## 9. Final disposition
+
+| Claim | Round 3 conclusion |
+|---|---|
+| All eight Round 2 findings | **Resolved** |
+| Physical Goldbach quantifiers | Verified |
+| Swapped modular substitution | Verified |
+| Auxiliary shift rescaling | Verified |
+| Zero-frequency bookkeeping | Verified |
+| Smooth-tail restrictions | Verified |
+| Five active affine segments | Verified |
+| Seven universal beta-slopes | Verified |
+| Universal limiting ceiling \(91/128\) | Preserved |
+| Twin limiting floor \(5/6\) | Preserved |
+| All ten numerical presets | Verified |
+| Optimized exact-Q execution | Passed twice |
+| AST purity | Passed |
+| Both manuscript hashes | Matched verbatim |
+
+**I find no remaining Round 2 defect and no newly introduced defect in the revised material examined. No further revision is required on these findings.**
+
+This acceptance concerns the Phase 44 revisions and their cited dependencies as used in this audit. It does not constitute an independent reconstruction of every foundational analytic theorem in frozen Packages #45–#49. The finite CRT tests retain their explicitly documented coverage limits.
+
+No submitted file was modified.
+
+VERDICT: 0 CRITICAL, 0 MAJOR, 0 MINOR

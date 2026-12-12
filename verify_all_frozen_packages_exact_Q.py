@@ -1,11 +1,11 @@
 """
 100% Pure Exact-Q Master Read-Only Integrity Verification Harness
-for ALL 49 Permanently Frozen Theorem Packages (#1-#49).
+for ALL 50 Permanently Frozen Theorem Packages (#1-#50).
 
 Strictly read-only: NEVER modifies any frozen file.
-Verifies across all 49 frozen packages organized into 4 pillars:
+Verifies across all 50 frozen packages organized into 4 pillars:
   1. Every proof manuscript (.md) exists and is non-empty;
-  2. Every dedicated certifier (.py, 41 scripts) AND this harness itself (42 total scripts)
+  2. Every dedicated certifier (.py, 42 scripts) AND this harness itself (43 total scripts)
      passes strict AST purity:
        - 0 float literals (ast.Constant with isinstance(..., float) -- checked without naming float!)
        - 0 references to the built-in name 'float'
@@ -13,14 +13,14 @@ Verifies across all 49 frozen packages organized into 4 pillars:
        - 0 true-division operators (ast.Div, covering both `/` and `/=`)
        - 100% Python stdlib-only imports (checked against sys.stdlib_module_names);
   3. Every dedicated certifier's live SHA-256 matches its pinned frozen digest verbatim,
-     AND (for all 31 self-citing proof manuscripts) appears verbatim inside its companion proof
+     AND (for all 32 self-citing proof manuscripts) appears verbatim inside its companion proof
      (while #8, #36, #37, #38, #39, #45, #46, #47, #48, and #49 are pinned here and referenced
      inside their frozen audits or proofs);
   4. Every final adversarial audit log on disk exists and confirms its frozen verdict
-     (43/43 legacy Codex 0/0/0 ACCEPT + 6/6 Mode-A [#44-#48 Codex final; #49 Codex R1-R3
+     (43/43 legacy Codex 0/0/0 ACCEPT + 7/7 Mode-A [#44-#48 & #50 Codex final; #49 Codex R1-R3
      0/2/5 + Independent R4 0/0/0]).
 
-Optional `--run-smoke` executes 9 fast flagship pure exact-Q certifiers (Pillars I, III, IV)
+Optional `--run-smoke` executes 10 fast flagship pure exact-Q certifiers (Pillars I, III, IV)
 under `python -B -W error -O`; Pillar II's Q_0 >= 5M singular-series certifiers run standalone.
 
 ZERO float literals, ZERO 'float' names, ZERO assert, ZERO true-division '/',
@@ -81,7 +81,7 @@ P2 = "pillar_2_romanov_linnik_b2_10"
 P3 = "pillar_3_euler_qf_primes"
 P4 = "pillar_4_parity_siegel_zero"
 
-# Canonical manifest of all 49 permanently frozen packages:
+# Canonical manifest of all 50 permanently frozen packages:
 #   (pkg_id, pillar, short_label, proof_md, cert_py_or_None, pinned_sha256_or_None, sha_in_proof, audit_txt)
 FROZEN_PACKAGES = [
     (
@@ -525,10 +525,19 @@ FROZEN_PACKAGES = [
         False,
         "internal_audit_phase43_compressed_short_r4.txt",
     ),
+    (
+        50, P4,
+        "Dual-Cutoff Spectral Siegel (91/128, gamma>5/6)",
+        "dual_cutoff_siegel_twin_goldbach_proof.md",
+        "certify_dual_cutoff_siegel_twin_goldbach_exact_Q.py",
+        "BFB84CDD6BE78415EB0FFCFB5553A51F2D813645B4729E2DDB303FF5F2E1139E",
+        True,
+        "codex_audit_phase44_dual_cutoff_r3.txt",
+    ),
 ]
 
-# Packages frozen under Mode A (0 CRITICAL, 0 MAJOR; #47-#49 achieve literal 0/0/0)
-MODE_A_PACKAGES = {44, 45, 46, 47, 48, 49}
+# Packages frozen under Mode A (0 CRITICAL, 0 MAJOR; #47-#50 achieve literal 0/0/0)
+MODE_A_PACKAGES = {44, 45, 46, 47, 48, 49, 50}
 # Package #49 completed Codex CLI R1-R3 (4/9/8 -> 0/3/4 -> 0/2/5); Codex R4 hit external OpenAI
 # usage limit mid-run, so Independent R4 verified all 2 MAJOR + 5 MINOR fixes to 0/0/0.
 CODEX_QUOTA_FALLBACK_R4 = {49: "codex_audit_phase43_compressed_short_r3.txt"}
@@ -544,6 +553,7 @@ SMOKE_EXECUTION_SUITE = [
     (47, P4, "certify_spectral_sqrt_siegel_exact_Q.py", ["--scale", "1"]),
     (48, P4, "certify_three_halves_siegel_exact_Q.py", ["--scale", "1"]),
     (49, P4, "certify_compressed_short_interval_siegel_exact_Q.py", ["--scale", "2"]),
+    (50, P4, "certify_dual_cutoff_siegel_twin_goldbach_exact_Q.py", ["--scale", "2"]),
 ]
 
 
@@ -572,7 +582,7 @@ def run_smoke_certifiers(pillars_dir):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Read-only pure exact-Q integrity harness for all 49 frozen packages."
+        description="Read-only pure exact-Q integrity harness for all 50 frozen packages."
     )
     parser.add_argument(
         "--run-smoke",
@@ -588,7 +598,7 @@ def main():
     stdlib_names = set(sys.stdlib_module_names)
 
     print("=" * 96)
-    print("100% PURE EXACT-Q MASTER READ-ONLY INTEGRITY HARNESS -- ALL 49 FROZEN PACKAGES")
+    print("100% PURE EXACT-Q MASTER READ-ONLY INTEGRITY HARNESS -- ALL 50 FROZEN PACKAGES")
     print("=" * 96)
 
     # Step 0: Self-verify this harness's own AST purity and stdlib-only imports
@@ -603,7 +613,7 @@ def main():
     print(f"[Self]   {self_path.name} | SHA256={self_sha[:16]}... | AST=0/0/0/0 | stdlib={s_imps}")
     print("-" * 96)
 
-    require(len(FROZEN_PACKAGES) == 49, f"Expected 49 frozen packages, got {len(FROZEN_PACKAGES)}")
+    require(len(FROZEN_PACKAGES) == 50, f"Expected 50 frozen packages, got {len(FROZEN_PACKAGES)}")
     cert_count = 0
     mode_a_count = 0
     proof_bytes_total = 0
@@ -682,26 +692,26 @@ def main():
 
         print(f"[#{pkg_id:02d}] PASS | {label:<48} | {sha_tag:<26} | {audit_name}")
 
-    require(cert_count == 41, f"Expected 41 dedicated certifiers, got {cert_count}")
+    require(cert_count == 42, f"Expected 42 dedicated certifiers, got {cert_count}")
 
     if args.run_smoke:
         run_smoke_certifiers(pillars_dir)
 
     elapsed_ms = (time.monotonic_ns() - t0_ns) // 1000000
     print("=" * 96)
-    print(f"ALL 49 FROZEN PACKAGES VERIFIED 100% INTACT! ({elapsed_ms} ms)")
-    print(f"  - 49/49 proofs present ({proof_bytes_total} bytes total)")
+    print(f"ALL 50 FROZEN PACKAGES VERIFIED 100% INTACT! ({elapsed_ms} ms)")
+    print(f"  - 50/50 proofs present ({proof_bytes_total} bytes total)")
     print(
-        f"  - 41/41 dedicated certifiers + 1/1 harness = 42/42 scripts PASS AST 0/0/0/0 "
+        f"  - 42/42 dedicated certifiers + 1/1 harness = 43/43 scripts PASS AST 0/0/0/0 "
         f"+ stdlib-only ({cert_bytes_total} bytes)"
     )
     print(
-        "  - 41/41 live SHA-256 digests match pinned digests "
-        "(31/31 self-cited in proof + #8/#36/#37/#38/#39/#45/#46/#47/#48/#49 audited)"
+        "  - 42/42 live SHA-256 digests match pinned digests "
+        "(32/32 self-cited in proof + #8/#36/#37/#38/#39/#45/#46/#47/#48/#49 audited)"
     )
     print(
-        f"  - 49/49 audit trails verified on disk (43/43 legacy Codex 0/0/0 ACCEPT + "
-        f"{mode_a_count}/{mode_a_count} Mode-A [#44-#48 Codex final; #49 Codex R1-R3 0/2/5 + Indep R4 0/0/0])"
+        f"  - 50/50 audit trails verified on disk (43/43 legacy Codex 0/0/0 ACCEPT + "
+        f"{mode_a_count}/{mode_a_count} Mode-A [#44-#48 & #50 Codex final; #49 Codex R1-R3 0/2/5 + Indep R4 0/0/0])"
     )
     print("=" * 96)
 
