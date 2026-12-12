@@ -1,4 +1,4 @@
-name: Verify 50 Frozen Exact-Q Packages
+name: Verify 51 Frozen Exact-Q Packages
 
 on:
   push:
@@ -18,5 +18,5 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify all 50 frozen packages (SHA-256, 43/43 AST 0/0/0/0, audits) and run flagship smoke certifiers
+      - name: Verify all 51 frozen packages (SHA-256, 44/44 AST 0/0/0/0, audits) and run flagship smoke certifiers
         run: python3 -B -W error -O verify_all_frozen_packages_exact_Q.py --run-smoke

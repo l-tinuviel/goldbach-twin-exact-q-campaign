@@ -1,0 +1,129 @@
+# Phase 45 (Package #51) — R3 Final Verification
+
+**All four R2 minor findings are closed.** No regressions or remaining defects were found within the targeted verification scope.
+
+## 1. R2-m1 — PASS
+
+Manuscript line 82 correctly restricts \(0<\varepsilon\le1\). Consequently,
+
+\[
+1\le H=x^{1-\gamma}\le x^{1/3},\qquad
+x^{\varepsilon/8}\le T\le x^{1/3+1/8}=x^{11/24}<x.
+\]
+
+This validates the previously disputed comparisons on lines 108–111 and 121–122:
+
+\[
+T^{-\varepsilon/16}\ge x^{-\varepsilon/16},
+\qquad
+T^{-1},\,T^{-\varepsilon/8}\le x^{-\varepsilon^2/64}.
+\]
+
+Proposition 3.1 uses \(\varepsilon=\sigma_{\min}/100<1\) by (I8). Step 5 preserves \(\gamma_{\mathrm{eff}}>2/3\) and retains at least
+
+\[
+\left(1-\frac{231}{1600}\right)\sigma_{\min}
+=\frac{1369}{1600}\sigma_{\min}
+>\frac45\sigma_{\min}.
+\]
+
+The revised quantifier covers both applications.
+
+## 2. R2-m2 — PASS
+
+Line 82 agrees with Package #47, line 90:
+
+\[
+g=(A,B)=d_a(e_{1,a},e_{2,a}),\qquad d_a\le g\le D^2,
+\]
+
+\[
+x'=\frac{x}{g}\in[x/D^2,x/d_a]\subset[x^{1/2},x],
+\qquad
+\frac{|a'|}{x'}=\frac{|a|}{x}.
+\]
+
+Here \(D=x^\Delta\) denotes the inherited sieve level. Indeed, (I1) and (LowM) imply \(\Delta<25/112<1/4\), and the auxiliary enlargement preserves this restriction.
+
+Line 178 correctly uses only \(x'\le x/d_a\). Since \(E\ge39\beta_{\mathrm{shf}}/64\ge0\),
+
+\[
+D^{3/2}\sum_{d_a\le D}d_a^{-5/4-E}\ll D^{3/2}.
+\]
+
+No additional conductor loss arises.
+
+## 3. R2-m3 — PASS
+
+Certifier lines 273–275 accurately describe finite-sample \(\mathbb Q[i]\) operator checks. Line 1172 correctly describes direct Mellin–Barnes exceptional candidates.
+
+Both obsolete phrases have **zero occurrences in the certifier**. Manuscript line 95 correctly retains the qualified mathematical expression “formally self-adjoint.”
+
+### Independent execution
+
+Both runs used the specified `local-python\python.exe` (Python 3.12.0) with `-B -W error -O`.
+
+| Check | Scale 1 | Scale 2 |
+|---|---:|---:|
+| Exit code | 0 | 0 |
+| M1–M6 | PASS | PASS |
+| Character checks | 7,554 | 20,088 |
+| Operator samples | 36 | 68 |
+| Holomorphic denominator checks | 144 | 272 |
+| Exceptional denominator checks | 108 | 204 |
+| Regular denominator checks | 207 | 391 |
+| Minimum \(M_0=201\) margin | 0.459324 | 0.474008 |
+| Minimum general margin | 0.274860 | 0.284799 |
+
+All ten scale-1 preset rows match the manuscript exactly.
+
+### SHA-256
+
+Independent Python and PowerShell computations returned the identical digest:
+
+```text
+6B7EA9482DA7B9464C322E36F4242303BC2F0ED005C0C5B99C5A3087F2380197
+```
+
+| Manuscript location | Result |
+|---|---|
+| Line 3 | Exact match |
+| Line 231 | Exact match |
+
+Exactly two digest occurrences were found.
+
+### AST purity
+
+| Property | Observed |
+|---|---:|
+| Float literals, names and calls | 0 each |
+| `ast.Assert` | 0 |
+| `ast.Div` | 0 |
+| `ast.FloorDiv` | 30 |
+| Non-stdlib imports | `[]` |
+| Function definitions | 43 |
+| Unused definitions | 0 |
+| Unused imports | 0 |
+
+**Requested purity signature:** `0/0/0/0/[]/0 unused` — PASS.
+
+## 4. R2-m4 — PASS
+
+Manuscript line 72 correctly states
+
+\[
+c_{-,-}>0\implies
+\frac{4c_{-,-}}{\varphi_{\mathrm{sift}}/q}\ge\frac23.
+\]
+
+This agrees with Package #50, line 71, and both positivity guards in certifier lines 392–401. Both execution scales reproduce the exact minimum \(2/3\) for Polignac and Goldbach.
+
+## 5. Final referee judgment
+
+All four corrections are mathematically consistent with their downstream applications. The numerical presets, certificate counts, hashes and relevant proof dependencies remain consistent.
+
+The targeted R3 audit finds no further revisions necessary. The conclusions retain the manuscript’s stated small-\(L(1,\chi)\), local-admissibility and inherited analytic hypotheses.
+
+**Final recommendation — Accept Package #51 at R3.**
+
+VERDICT: 0 CRITICAL, 0 MAJOR, 0 MINOR

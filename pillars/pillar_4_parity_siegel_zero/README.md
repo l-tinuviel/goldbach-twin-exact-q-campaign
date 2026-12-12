@@ -1,6 +1,6 @@
 # Pillar IV — Direct Quantitative Parity-Barrier Program & Unconditional Zero-Deuring–Heilbronn Siegel-Zero Twin / Goldbach / Polignac Breakthroughs
 
-**16 frozen packages:** `#35–#50` (16 dedicated pure exact-$\mathbb{Q}$ certifiers; all 15 certifiers `#36–#50` support `--scale 1` / `--scale 2`).
+**17 frozen packages:** `#35–#51` (17 dedicated pure exact-$\mathbb{Q}$ certifiers; all 16 certifiers `#36–#51` support `--scale 1` / `--scale 2`).
 
 ## Progression of Milestones
 
@@ -10,9 +10,9 @@
    - Non-sign-separated cones $\mathcal{C}_{11/12}^{\mathrm{non\text{-}sep}}$ shattering the Goldbach Farkas wall, certifying Sub-BV $P_3$ thresholds ($\vartheta_{P_3}^{\mathrm{Siegel}} < \frac{1}{2}$), and breaking Pure Route B Twin $\vartheta_{P_3} = \frac{4}{5}$ (Pure) / $\frac{3}{4}$ (FG) (`#40`).
 2. **Eliminating $\delta_{\mathrm{corr}}$ & Ultimate Route A (`#41–#44`)**:
    - Unconditional zero-$\delta_{\mathrm{corr}}$, zero-Deuring–Heilbronn $\mathcal{B}_\chi^-$ beyond $\frac{1}{2}$ (`#43`) and double-negative $\mathcal{B}_\chi^{--}$ Pure-BV ($\frac{1}{2}$) parity breaking with optimal Goldbach atlas $\forall\,\widetilde{\nu} > -1$ ($\mathcal{E}_3 = \{1, 3\}$) (`#44`).
-3. **Power-Conductor Spectral Siegel-Zero Frontier & Macroscopic Short Intervals (`#45–#50`)**:
+3. **Power-Conductor Spectral Siegel-Zero Frontier & Macroscopic Short Intervals (`#45–#51`)**:
    - **Zero Deuring–Heilbronn repulsion, zero $\delta_{\mathrm{corr}}$, zero BFI dispersion, zero Shiu/Nair–Tenenbaum black box, zero zero-free region**:
-   - `#45` ($x \ge q^{49}$) $\to$ `#46` ($\forall\,\eta < \frac{1}{3}$) $\to$ `#47` ($\forall\,\eta < \frac{25}{48}$, literal $x \ge q^2$) $\to$ `#48` ($\forall\,\eta < \frac{107}{160}$, literal $x \ge q^{3/2}$) $\to$ `#49` (Massive Threshold Compression $10^{73}\times$–$10^{25994}\times$ & Macroscopic Short Intervals $\gamma > \frac{167}{192}$) $\to$ **`#50` Dual-Cutoff Decoupled Spectral Siegel-Zero Engine ($\eta_{\max}^{\mathrm{unif}}(1) = \frac{91}{128} > \frac{7}{10}$, literal $x \ge q^{10/7}$; $10^{25298}\times$ sharper $x \ge q^{3/2}$ threshold at $10^{-1253}$; Short-Interval Twin/Fixed-Polignac broken down to $\gamma > \frac{5}{6}$ incl. $y = x^{17/20}, x \ge q^{12}$ & $y = x^{7/8}, x \ge q^5$; `gpt-6.3-astra` R3 literal `0/0/0`)**.
+   - `#45` ($x \ge q^{49}$) $\to$ `#46` ($\forall\,\eta < \frac{1}{3}$) $\to$ `#47` ($\forall\,\eta < \frac{25}{48}$, literal $x \ge q^2$) $\to$ `#48` ($\forall\,\eta < \frac{107}{160}$, literal $x \ge q^{3/2}$) $\to$ `#49` (Massive Threshold Compression $10^{73}\times$–$10^{25994}\times$ & Macroscopic Short Intervals $\gamma > \frac{167}{192}$) $\to$ `#50` (Dual-Cutoff Decoupled Spectral Engine: $\eta_{\max}^{\mathrm{unif}}(1) = \frac{91}{128}$, literal $x \ge q^{10/7}$, $10^{25298}\times$ sharper $q^{3/2}$, Twin $\gamma > \frac{5}{6}$; `gpt-6.3-astra` R3 `0/0/0`) $\to$ **`#51` Fubini–Mellin Spectral-Shell & 4-Term $T$-Tracked Short-Interval Engine (Twin/Fixed-Polignac broken all the way down to literal $\gamma > \frac{2}{3}$ incl. $y = x^{7/10}, x^{3/4}, x^{4/5}, x^{5/6}, x^{7/8}$ at $x \ge q^2$; Uniform/Localized Goldbach broken down to $\gamma > \frac{103}{128}$ incl. $y = x^{5/6}, x^{7/8}, x^{9/10}, x^{19/20}$ at $x \ge q^2$; `gpt-6.3-astra` R3 literal `0/0/0`)**.
 
 ## Package Index
 
@@ -34,3 +34,4 @@
 | **48** | [three_halves_siegel_twin_goldbach_proof.md](proofs/three_halves_siegel_twin_goldbach_proof.md) | [certify_three_halves_siegel_exact_Q.py](certifiers/certify_three_halves_siegel_exact_Q.py) | [codex_audit_phase42_three_halves_r2.txt](audits/codex_audit_phase42_three_halves_r2.txt) |
 | **49** | [compressed_short_interval_siegel_twin_goldbach_proof.md](proofs/compressed_short_interval_siegel_twin_goldbach_proof.md) | [certify_compressed_short_interval_siegel_exact_Q.py](certifiers/certify_compressed_short_interval_siegel_exact_Q.py) | [codex_audit_phase43_compressed_short_r3.txt](audits/codex_audit_phase43_compressed_short_r3.txt) + [internal_audit_phase43_compressed_short_r4.txt](audits/internal_audit_phase43_compressed_short_r4.txt) |
 | **50** | [dual_cutoff_siegel_twin_goldbach_proof.md](proofs/dual_cutoff_siegel_twin_goldbach_proof.md) | [certify_dual_cutoff_siegel_twin_goldbach_exact_Q.py](certifiers/certify_dual_cutoff_siegel_twin_goldbach_exact_Q.py) | [codex_audit_phase44_dual_cutoff_r3.txt](audits/codex_audit_phase44_dual_cutoff_r3.txt) |
+| **51** | [short_interval_fubini_siegel_twin_goldbach_proof.md](proofs/short_interval_fubini_siegel_twin_goldbach_proof.md) | [certify_short_interval_fubini_siegel_exact_Q.py](certifiers/certify_short_interval_fubini_siegel_exact_Q.py) | [codex_audit_phase45_short_fubini_r3.txt](audits/codex_audit_phase45_short_fubini_r3.txt) |
